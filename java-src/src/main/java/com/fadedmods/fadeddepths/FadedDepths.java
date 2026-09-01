@@ -27,8 +27,9 @@ public final class FadedDepths {
 
     public static final int CELL_SIZE_TILES = 300;
     public static final int CHUNK_SIZE_TILES = 8;
-    public static final int INSTANCE_CELL_ORIGIN_X = 96;
-    public static final int INSTANCE_CELL_ORIGIN_Y = 96;
+    /** East/south of Knox Reborn (0-121), RVs Reborn interiors (87-121), and ITR vessels (150-153). */
+    public static final int INSTANCE_CELL_ORIGIN_X = 200;
+    public static final int INSTANCE_CELL_ORIGIN_Y = 200;
     public static final int INSTANCE_CELL_STRIDE = 2;
     public static final int DEFAULT_FLOOR_WIDTH = 48;
     public static final int DEFAULT_FLOOR_HEIGHT = 48;

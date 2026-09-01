@@ -52,11 +52,13 @@ public final class MigrationPlanner {
             }
         } else {
             plan.note("SAFE_INSTANCE will not rewrite explored Louisville chunks");
+            plan.note("Faded Depths has no map folder and must not be added to Map=");
             plan.note("station and dungeon use reserved cells from "
                     + FadedDepths.INSTANCE_CELL_ORIGIN_X + "," + FadedDepths.INSTANCE_CELL_ORIGIN_Y);
+            plan.note("avoiding KnoxReborn 0-121, RVsReborn interiors, IntoTheRiver 150-153");
             if (InstanceAllocator.conflictsWithMap(FadedDepths.INSTANCE_CELL_ORIGIN_X,
-                    FadedDepths.INSTANCE_CELL_ORIGIN_Y)) {
-                plan.fail("instance origin overlaps the playable map");
+                    FadedDepths.INSTANCE_CELL_ORIGIN_Y, probe)) {
+                plan.fail("instance origin overlaps Knox Reborn, RVs Reborn, Into The River, or the meta-grid");
             }
         }
         if (!registry.floors.isEmpty()) {

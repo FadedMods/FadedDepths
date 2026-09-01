@@ -17,13 +17,18 @@ public final class InstanceAllocator {
     private InstanceAllocator() {}
 
     public static Slot allocate(DepthsRegistry registry, int width, int height) {
+        return allocate(registry, width, height, null);
+    }
+
+    public static Slot allocate(DepthsRegistry registry, int width, int height,
+            com.fadedmods.fadeddepths.place.WorldProbe probe) {
         Set<String> used = occupiedCells(registry);
         int index = Math.max(0, registry.nextInstanceIndex);
         for (int attempt = 0; attempt < 4096; attempt++) {
             int cellX = FadedDepths.INSTANCE_CELL_ORIGIN_X + (index * FadedDepths.INSTANCE_CELL_STRIDE);
             int cellY = FadedDepths.INSTANCE_CELL_ORIGIN_Y + ((index / 32) * FadedDepths.INSTANCE_CELL_STRIDE);
             String key = cellX + ":" + cellY;
-            if (!used.contains(key) && !conflictsWithMap(cellX, cellY)) {
+            if (!used.contains(key) && !MapOccupancy.isOccupied(cellX, cellY, probe)) {
                 registry.nextInstanceIndex = index + 1;
                 int originX = cellX * FadedDepths.CELL_SIZE_TILES + 16;
                 int originY = cellY * FadedDepths.CELL_SIZE_TILES + 16;
@@ -35,7 +40,11 @@ public final class InstanceAllocator {
     }
 
     public static boolean conflictsWithMap(int cellX, int cellY) {
-        return cellX < 70 || cellY < 70;
+        return MapOccupancy.isOccupied(cellX, cellY, null);
+    }
+
+    public static boolean conflictsWithMap(int cellX, int cellY, com.fadedmods.fadeddepths.place.WorldProbe probe) {
+        return MapOccupancy.isOccupied(cellX, cellY, probe);
     }
 
     public static Set<String> occupiedCells(DepthsRegistry registry) {

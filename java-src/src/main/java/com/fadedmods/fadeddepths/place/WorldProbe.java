@@ -21,6 +21,11 @@ public interface WorldProbe {
 
     boolean unsafeWorldState(int x, int y, int z, int w, int h);
 
+    /** True when the meta-grid or a map pack already owns this cell. */
+    default boolean cellHasMapData(int cellX, int cellY) {
+        return false;
+    }
+
     default Report auditRect(int x, int y, int z, int w, int h) {
         Report report = new Report();
         int x1 = x + w - 1;

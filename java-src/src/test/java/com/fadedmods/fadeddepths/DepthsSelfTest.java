@@ -41,6 +41,7 @@ public final class DepthsSelfTest {
         concurrentParties();
         unsafeNativeRejected();
         instanceCellsUnique();
+        mapStackOccupancy();
         moduleOverrideParse();
         migrationExistingSave();
         restartDoesNotMoveFloors();
@@ -208,11 +209,30 @@ public final class DepthsSelfTest {
 
     private static void instanceCellsUnique() {
         DepthsRuntime runtime = new DepthsRuntime();
+        runtime.worldProbe = new FakeWorldProbe();
         FloorRecord a = runtime.reserveOrGet("dungeon-1", FloorKind.DUNGEON, 1, "");
         FloorRecord b = runtime.reserveOrGet("dungeon-2", FloorKind.DUNGEON, 2, "dungeon-1");
         require(a.cellX != b.cellX || a.cellY != b.cellY, "instance cells collided");
         require(!InstanceAllocator.conflictsWithMap(a.cellX, a.cellY), "instance overlaps map");
+        require(a.cellX >= 200 && a.cellY >= 200, "instance origin must sit past Knox/RVs/ITR");
         pass("instanceCellsUnique");
+    }
+
+    private static void mapStackOccupancy() {
+        require(com.fadedmods.fadeddepths.world.MapOccupancy.isReservedByKnownMaps(42, 8),
+                "Louisville cell must be reserved");
+        require(com.fadedmods.fadeddepths.world.MapOccupancy.isReservedByKnownMaps(96, 96),
+                "old 96,96 origin overlaps Knox Reborn");
+        require(com.fadedmods.fadeddepths.world.MapOccupancy.isReservedByKnownMaps(100, 80),
+                "RVs Reborn interior band");
+        require(com.fadedmods.fadeddepths.world.MapOccupancy.isReservedByKnownMaps(151, 11),
+                "Into The River vessel cells");
+        require(!com.fadedmods.fadeddepths.world.MapOccupancy.isReservedByKnownMaps(200, 200),
+                "200,200 must be free of known map packs");
+        FakeWorldProbe probe = new FakeWorldProbe();
+        require(InstanceAllocator.conflictsWithMap(121, 121, probe), "knox max cell");
+        require(!InstanceAllocator.conflictsWithMap(200, 200, probe), "depths origin");
+        pass("mapStackOccupancy");
     }
 
     private static void moduleOverrideParse() {

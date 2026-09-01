@@ -119,14 +119,31 @@ public final class PzWorldProbe implements WorldProbe {
 
     @Override
     public boolean mapConflict(int cellX, int cellY) {
+        return cellHasMapData(cellX, cellY);
+    }
+
+    @Override
+    public boolean cellHasMapData(int cellX, int cellY) {
+        if (MapOccupancy.isReservedByKnownMaps(cellX, cellY)) {
+            return true;
+        }
         IsoWorld world = IsoWorld.instance;
         if (world == null || world.getMetaGrid() == null) {
             return false;
         }
-        if (cellX >= 96 && cellY >= 96) {
-            return false;
+        IsoMetaGrid meta = world.getMetaGrid();
+        if (meta.hasCell(cellX, cellY)) {
+            return true;
         }
-        return world.getMetaGrid().hasCell(cellX, cellY);
+        try {
+            Object presence = meta.hasCellData(cellX, cellY);
+            if (presence != null && !"NONE".equalsIgnoreCase(String.valueOf(presence))) {
+                return true;
+            }
+        } catch (RuntimeException ignored) {
+            // older presence enum names still fall back to hasCell
+        }
+        return false;
     }
 
     @Override

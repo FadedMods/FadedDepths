@@ -49,6 +49,16 @@ local function initWorld()
     if ok ~= 1 and ok ~= true then
         print("[FadedDepths] FAIL CLOSED: " .. tostring(reason))
     end
+    print("[FadedDepths] Map= is not used. Do not add FadedDepths to the server Map= line.")
+    if getActivatedMods then
+        local mods = getActivatedMods()
+        local function has(id)
+            return mods and mods.contains and mods:contains(id)
+        end
+        print("[FadedDepths] KnoxReborn=" .. tostring(has("KnoxReborn"))
+            .. " RVsReborn=" .. tostring(has("RVsReborn"))
+            .. " IntoTheRiver=" .. tostring(has("IntoTheRiver")))
+    end
 end
 
 local function onSave()

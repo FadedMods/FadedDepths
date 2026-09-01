@@ -45,7 +45,12 @@ public final class FakeWorldProbe implements WorldProbe {
 
     @Override
     public boolean mapConflict(int cellX, int cellY) {
-        return mapConflict;
+        return mapConflict || cellHasMapData(cellX, cellY);
+    }
+
+    @Override
+    public boolean cellHasMapData(int cellX, int cellY) {
+        return com.fadedmods.fadeddepths.world.MapOccupancy.isReservedByKnownMaps(cellX, cellY);
     }
 
     @Override

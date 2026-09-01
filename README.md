@@ -36,4 +36,6 @@ cd java-src
 3. After adding the mod to an existing save, **restart the game or server once**.
 4. Use the Louisville Train Station entrance (default `12811, 2472`) or the configured sandbox coordinates.
 
-See `docs/ADMIN_GUIDE.md` and `docs/REMOVAL.md`.
+Faded Depths is compatible with **Knox Reborn**, **RVs Reborn**, and **Into The River**. It does **not** use `Map=`. Keep those mods' map folders in `Map=` and add `FadedDepths` only to `Mods=`. Instance floors generate at cell **200,200+**, outside Knox (0-121), RV interiors, and the ITR vessel.
+
+See `docs/ADMIN_GUIDE.md`, `docs/COMPATIBILITY.md`, and `docs/REMOVAL.md`.

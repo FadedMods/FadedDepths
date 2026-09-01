@@ -55,6 +55,7 @@ public final class DepthsRuntime {
     private final AtomicInteger planSerial = new AtomicInteger();
     public DepthsRegistry registry = new DepthsRegistry();
     public AtomicRegistryStore store;
+    public WorldProbe worldProbe;
     public boolean bound;
     public boolean authority = true;
     public String lastMismatch = "";
@@ -70,6 +71,7 @@ public final class DepthsRuntime {
     }
 
     public synchronized void loadOrCreate(String worldId, long fallbackSeed, boolean existingSave, WorldProbe probe) {
+        this.worldProbe = probe;
         if (store != null && store.exists()) {
             registry = store.load();
             if (!registry.moduleSetDigest.isBlank() && !registry.moduleSetDigest.equals(modules.digest())) {
@@ -129,7 +131,8 @@ public final class DepthsRuntime {
         record.depth = depth;
         record.parentFloorId = parentFloorId == null ? "" : parentFloorId;
         record.state = FloorState.RESERVED;
-        InstanceAllocator.Slot slot = InstanceAllocator.allocate(registry, widthFor(kind), heightFor(kind));
+        InstanceAllocator.Slot slot = InstanceAllocator.allocate(
+                registry, widthFor(kind), heightFor(kind), worldProbe);
         record.cellX = slot.cellX();
         record.cellY = slot.cellY();
         record.originX = slot.originX();
