@@ -6,7 +6,14 @@ Do not publish if mid-save, restart, or dedicated-server tests fail.
 2. `cd java-src; .\gradlew.bat build installPlugin`
 3. `.\tools\validate.ps1`
 4. Commit and push the source repository.
-5. `.\tools\package-release.ps1` — ZIP uses **forward-slash** entry names, root `FadedDepths/`.
+5. Stage only the playable folder (`42/`, `common/`, root `mod.info`/art). Package with the installer tool, which writes `/` in both ZIP headers:
+
+```powershell
+$installer = "E:\Mod Projects\Faded Local Mod Installer"
+.\.venv\Scripts\python.exe "$installer\scripts\package_local_mods.py" --mods-root <stage> --output-dir <out> --release-tag mod-assets-YYYY-MM-DD-faded-depths
+```
+
+Do not use `Compress-Archive`. `tools\package-release.ps1` is a fallback; the installer packager is canonical.
 6. Upload the ZIP to a GitHub release on `FadedMods/faded-mod-installer-cloud`.
 7. Add or update **only** the `FadedDepths` object in `manifest.json`. Do not rewrite other mods.
 8. Verify the public URL, SHA-256, size, uncompressed size, and installer prepare path.
