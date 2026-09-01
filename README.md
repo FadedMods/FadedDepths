@@ -38,4 +38,4 @@ cd java-src
 
 Faded Depths is compatible with **Knox Reborn**, **RVs Reborn**, and **Into The River**. It does **not** use `Map=`. Keep those mods' map folders in `Map=` and add `FadedDepths` only to `Mods=`. Instance floors generate at cell **200,200+**, outside Knox (0-121), RV interiors, and the ITR vessel.
 
-See `docs/ADMIN_GUIDE.md`, `docs/COMPATIBILITY.md`, and `docs/REMOVAL.md`.
+See `docs/AGENT_HANDOFF.md` (next agent), `docs/ADMIN_GUIDE.md`, `docs/COMPATIBILITY.md`, and `docs/REMOVAL.md`.
