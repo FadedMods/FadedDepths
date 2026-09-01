@@ -1,0 +1,39 @@
+# Faded Depths
+
+A Java-first Project Zomboid Build 42.20.4 mod. It adds a zombie-filled procedural dungeon of basement floors, loading-screen transitions, and a procedurally assembled underground Louisville train station. Dedicated-server multiplayer and safe installation into existing saves are first-class requirements.
+
+**Requires [Faded Java Loader Bridge](https://github.com/fadedmods/faded-java-loader).**
+
+## What it does
+
+- Plans floors with a deterministic Java BSP/graph generator and authored module connectors.
+- Commits geometry through Build 42 squares, then attaches real `RoomDef` / `BuildingDef` metadata, lighting, pathfinding, and indoor zombie population.
+- Presents deeper floors as reserved underground instance cells because the engine does not offer infinite Z.
+- Keeps the dedicated server authoritative. Clients show the loading overlay and acknowledge readiness; they never generate the world.
+- Defaults existing saves to `SAFE_INSTANCE`: a configured Louisville entrance is used as a bridge, and no explored city chunks are rewritten.
+
+## Placement modes
+
+| Mode | Use |
+| --- | --- |
+| `SAFE_INSTANCE` | Default for existing saves. Never rewrites explored Louisville. |
+| `NATIVE_IN_PLACE` | Opt-in. Dry-run audit; refuse if explored, occupied, claimed, loaded, or otherwise unsafe. Never partially applies. |
+| `NEW_WORLD_NATIVE` | New worlds only. Registers during the Basements pre-meta-grid lifecycle. |
+
+## Build
+
+Java 25, FJL 0.3.4+, local `projectzomboid.jar`.
+
+```powershell
+cd java-src
+.\gradlew.bat build installPlugin
+```
+
+## Play
+
+1. Install Faded Java Loader Bridge and this mod.
+2. Enable both on the client and, for MP, on the dedicated server.
+3. After adding the mod to an existing save, **restart the game or server once**.
+4. Use the Louisville Train Station entrance (default `12811, 2472`) or the configured sandbox coordinates.
+
+See `docs/ADMIN_GUIDE.md` and `docs/REMOVAL.md`.

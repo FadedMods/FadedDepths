@@ -1,0 +1,112 @@
+VERSION = 1,
+
+option FadedDepths.Enabled
+{
+    type = boolean, default = true,
+    page = FadedDepthsGeneral, translation = FadedDepths_Enabled,
+}
+
+option FadedDepths.PlacementMode
+{
+    type = enum, numValues = 3, default = 1,
+    page = FadedDepthsGeneral, translation = FadedDepths_PlacementMode,
+    valueTranslation = FadedDepths_PlacementMode,
+}
+
+option FadedDepths.DungeonEnabled
+{
+    type = boolean, default = true,
+    page = FadedDepthsGeneral, translation = FadedDepths_DungeonEnabled,
+}
+
+option FadedDepths.StationEnabled
+{
+    type = boolean, default = true,
+    page = FadedDepthsGeneral, translation = FadedDepths_StationEnabled,
+}
+
+option FadedDepths.SeedPolicy
+{
+    type = enum, numValues = 3, default = 1,
+    page = FadedDepthsGeneral, translation = FadedDepths_SeedPolicy,
+    valueTranslation = FadedDepths_SeedPolicy,
+}
+
+option FadedDepths.FixedSeed
+{
+    type = integer, default = 0, min = 0, max = 2147483647,
+    page = FadedDepthsGeneral, translation = FadedDepths_FixedSeed,
+}
+
+option FadedDepths.Difficulty
+{
+    type = enum, numValues = 3, default = 2,
+    page = FadedDepthsGeneral, translation = FadedDepths_Difficulty,
+    valueTranslation = FadedDepths_Difficulty,
+}
+
+option FadedDepths.MaxActiveFloors
+{
+    type = integer, default = 4, min = 1, max = 16,
+    page = FadedDepthsPerformance, translation = FadedDepths_MaxActiveFloors,
+}
+
+option FadedDepths.ZombieBudget
+{
+    type = integer, default = 48, min = 0, max = 400,
+    page = FadedDepthsPerformance, translation = FadedDepths_ZombieBudget,
+}
+
+option FadedDepths.LootBudget
+{
+    type = integer, default = 32, min = 0, max = 400,
+    page = FadedDepthsPerformance, translation = FadedDepths_LootBudget,
+}
+
+option FadedDepths.PacketBudget
+{
+    type = integer, default = 24, min = 1, max = 200,
+    page = FadedDepthsPerformance, translation = FadedDepths_PacketBudget,
+}
+
+option FadedDepths.OpsPerTick
+{
+    type = integer, default = 48, min = 1, max = 400,
+    page = FadedDepthsPerformance, translation = FadedDepths_OpsPerTick,
+}
+
+option FadedDepths.PartyTransitionTimeout
+{
+    type = integer, default = 45, min = 5, max = 180,
+    page = FadedDepthsPerformance, translation = FadedDepths_PartyTransitionTimeout,
+}
+
+option FadedDepths.AllowRegenerate
+{
+    type = boolean, default = false,
+    page = FadedDepthsAdmin, translation = FadedDepths_AllowRegenerate,
+}
+
+option FadedDepths.Debug
+{
+    type = boolean, default = false,
+    page = FadedDepthsAdmin, translation = FadedDepths_Debug,
+}
+
+option FadedDepths.EntranceX
+{
+    type = integer, default = 12811, min = 0, max = 20000,
+    page = FadedDepthsAdmin, translation = FadedDepths_EntranceX,
+}
+
+option FadedDepths.EntranceY
+{
+    type = integer, default = 2472, min = 0, max = 20000,
+    page = FadedDepthsAdmin, translation = FadedDepths_EntranceY,
+}
+
+option FadedDepths.EntranceZ
+{
+    type = integer, default = 0, min = -32, max = 8,
+    page = FadedDepthsAdmin, translation = FadedDepths_EntranceZ,
+}

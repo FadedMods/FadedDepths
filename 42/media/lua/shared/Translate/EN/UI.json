@@ -1,0 +1,17 @@
+{
+    "UI_FadedDepths_LoadingTitle": "Faded Depths",
+    "UI_FadedDepths_LoadingStatus": "The next floor is being prepared.",
+    "UI_FadedDepths_LoadingEntrance": "Descending into Faded Depths...",
+    "UI_FadedDepths_LoadingFloor": "The next floor is being prepared.",
+    "UI_FadedDepths_LoadingReady": "Waiting for the destination to lock.",
+    "UI_FadedDepths_LoadingWait": "Holding at the threshold.",
+    "UI_FadedDepths_TravelDenied": "The depths refuse this crossing.",
+    "UI_FadedDepths_Error": "Faded Depths could not complete that request.",
+    "UI_FadedDepths_Error_digest": "Client and server generator digests do not match.",
+    "UI_FadedDepths_Error_JavaUnavailable": "Faded Java Loader Bridge is required.",
+    "UI_FadedDepths_Error_restart-required": "Restart the game or server before entering Faded Depths.",
+    "UI_FadedDepths_Error_not-admin": "Administrator access is required.",
+    "UI_FadedDepths_RestartRequired": "Faded Depths was added to this save. Restart the game or dedicated server before anyone enters the depths.",
+    "UI_FadedDepths_Disabled": "Faded Depths is disabled.",
+    "UI_FadedDepths_JavaMissing": "Faded Depths requires Faded Java Loader Bridge."
+}

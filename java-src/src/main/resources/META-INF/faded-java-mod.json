@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "faded.fadeddepths",
+  "name": "Faded Depths",
+  "version": "1.0.0",
+  "description": "Java-first procedural underground dungeon and Louisville station for Project Zomboid Build 42.20.4",
+  "authors": ["Faded"],
+  "environment": "BOTH",
+  "minimumLoaderVersion": "0.3.4",
+  "supportedPZBuilds": ["42.20.4"],
+  "entrypoints": {
+    "common": ["com.fadedmods.fadeddepths.FadedDepthsPlugin"],
+    "client": [],
+    "server": []
+  },
+  "mixinConfigs": {
+    "common": ["fadeddepths.mixins.json"],
+    "client": [],
+    "server": []
+  },
+  "depends": {
+    "fjl": ">=0.3.4"
+  },
+  "optionalDepends": {},
+  "conflicts": [],
+  "transforming": true,
+  "required": true
+}

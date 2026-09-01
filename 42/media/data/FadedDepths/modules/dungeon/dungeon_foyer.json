@@ -1,0 +1,11 @@
+{
+  "id": "dungeon_foyer",
+  "kind": "dungeon",
+  "role": "foyer",
+  "loot": "junk",
+  "roomDefName": "foyer",
+  "width": 10,
+  "height": 8,
+  "weight": 20,
+  "connectors": "N,S"
+}

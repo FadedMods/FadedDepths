@@ -1,0 +1,11 @@
+{
+  "id": "station_concourse",
+  "kind": "station",
+  "role": "concourse",
+  "loot": "junk",
+  "roomDefName": "lobby",
+  "width": 16,
+  "height": 12,
+  "weight": 20,
+  "connectors": "N,S,E,W"
+}

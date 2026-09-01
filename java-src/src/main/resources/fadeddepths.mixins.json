@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "target": "@env(PREINIT)",
+  "compatibilityLevel": "JAVA_25",
+  "package": "com.fadedmods.fadeddepths.mixin",
+  "mixins": [
+    "LuaLoadMixin",
+    "BasementsLifecycleMixin",
+    "IsoChunkMainThreadMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

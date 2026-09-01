@@ -1,0 +1,11 @@
+{
+    "ContextMenu_FadedDepths_Enter": "Enter Faded Depths",
+    "ContextMenu_FadedDepths_Deeper": "Descend to the next floor",
+    "ContextMenu_FadedDepths_Up": "Return toward the surface",
+    "ContextMenu_FadedDepths_Admin": "Faded Depths Admin",
+    "ContextMenu_FadedDepths_Preflight": "Run preflight",
+    "ContextMenu_FadedDepths_Generate": "Generate station / floor",
+    "ContextMenu_FadedDepths_Inspect": "Inspect registry",
+    "ContextMenu_FadedDepths_Evacuate": "Evacuate all players",
+    "ContextMenu_FadedDepths_Recover": "Recover player"
+}

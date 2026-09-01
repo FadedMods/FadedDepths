@@ -1,0 +1,11 @@
+name=Faded Depths
+id=FadedDepths
+description=Java-first procedural underground dungeon and Louisville train station for Build 42.20.4. Server-authoritative, mid-save safe, and requires Faded Java Loader Bridge.
+require=FadedJavaLoaderBridge
+versionMin=42.20.4
+modversion=1.0.0
+author=Faded
+poster=poster.png
+icon=icon.png
+category=map
+url=https://github.com/FadedMods/FadedDepths

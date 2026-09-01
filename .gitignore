@@ -1,0 +1,14 @@
+.gradle/
+build/
+java-src/.gradle/
+java-src/build/
+java-src/bin/
+dist/
+runtime/
+*.class
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.tmp
+*.partial

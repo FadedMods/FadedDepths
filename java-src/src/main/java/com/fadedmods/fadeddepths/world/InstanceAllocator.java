@@ -1,0 +1,52 @@
+package com.fadedmods.fadeddepths.world;
+
+import com.fadedmods.fadeddepths.FadedDepths;
+import com.fadedmods.fadeddepths.persist.DepthsRegistry;
+import com.fadedmods.fadeddepths.persist.FloorRecord;
+
+import java.util.HashSet;
+import java.util.Set;
+
+/**
+ * Engine Z levels are finite. Additional floors are reserved as horizontal
+ * instance cells and presented as deeper levels.
+ */
+public final class InstanceAllocator {
+    public record Slot(int index, int cellX, int cellY, int originX, int originY, int originZ) {}
+
+    private InstanceAllocator() {}
+
+    public static Slot allocate(DepthsRegistry registry, int width, int height) {
+        Set<String> used = occupiedCells(registry);
+        int index = Math.max(0, registry.nextInstanceIndex);
+        for (int attempt = 0; attempt < 4096; attempt++) {
+            int cellX = FadedDepths.INSTANCE_CELL_ORIGIN_X + (index * FadedDepths.INSTANCE_CELL_STRIDE);
+            int cellY = FadedDepths.INSTANCE_CELL_ORIGIN_Y + ((index / 32) * FadedDepths.INSTANCE_CELL_STRIDE);
+            String key = cellX + ":" + cellY;
+            if (!used.contains(key) && !conflictsWithMap(cellX, cellY)) {
+                registry.nextInstanceIndex = index + 1;
+                int originX = cellX * FadedDepths.CELL_SIZE_TILES + 16;
+                int originY = cellY * FadedDepths.CELL_SIZE_TILES + 16;
+                return new Slot(index, cellX, cellY, originX, originY, FadedDepths.UNDERGROUND_Z);
+            }
+            index++;
+        }
+        throw new IllegalStateException("no free instance cells remain");
+    }
+
+    public static boolean conflictsWithMap(int cellX, int cellY) {
+        return cellX < 70 || cellY < 70;
+    }
+
+    public static Set<String> occupiedCells(DepthsRegistry registry) {
+        Set<String> used = new HashSet<>();
+        for (FloorRecord record : registry.floors.values()) {
+            used.add(record.cellX + ":" + record.cellY);
+        }
+        return used;
+    }
+
+    public static boolean isInstanceCell(int cellX, int cellY) {
+        return cellX >= FadedDepths.INSTANCE_CELL_ORIGIN_X && cellY >= FadedDepths.INSTANCE_CELL_ORIGIN_Y;
+    }
+}

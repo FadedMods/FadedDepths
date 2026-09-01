@@ -1,0 +1,7 @@
+version=1
+title=Faded Depths
+description=Java-first procedural underground dungeon and Louisville train station for Project Zomboid Build 42.20.4.
+description=
+description=Requires Faded Java Loader Bridge. Server-authoritative. Existing saves default to SAFE_INSTANCE.
+tags=Build 42;Map;Multiplayer
+visibility=public
