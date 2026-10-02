@@ -14,7 +14,11 @@ Live acceptance: all four isolated dedicated boots pass at runtime/dedicated-smo
 
 Local playable destination: C:\Users\Luis\Zomboid\mods\FadedDepths via tools/sync-local.ps1 (/E, never /MIR; only stale FadedDepths JARs are removed). Canonical installer packager is in E:\Mod Projects\Faded Local Mod Installer\github-app-repo. Update only the existing FadedDepths objects in Main and Faded Realms after the live gate passes. Installer owner excludes routine OVH/Outback updates and restarts.
 
-Source work already present at task start included the schema-2 crawl, death/reward/ecology policies and unpublished documentation. It was preserved and incorporated, not reset. Release prepared: FadedDepths-v1.1.0.zip, 7,792,809 bytes, SHA-256 c636867d749f3a6b5b5a959d33e0bee96e1ea27ad92b204fe72c78a717d1a25e. Canonical installer preparation and local playable parity pass. Source publication and final catalog verification are recorded here once complete.
+Source work already present at task start included the schema-2 crawl, death/reward/ecology policies and unpublished documentation. It was preserved and incorporated, not reset. Implementation commit **6f14423** is pushed to FadedMods/FadedDepths master.
+
+Published WIP prerelease: https://github.com/FadedMods/faded-mod-installer-cloud/releases/tag/mod-assets-2026-10-02-fadeddepths-1-1-0. Asset FadedDepths-v1.1.0.zip is 7,792,809 bytes, SHA-256 c636867d749f3a6b5b5a959d33e0bee96e1ea27ad92b204fe72c78a717d1a25e. Only the existing FadedDepths entries were changed in Main (124 mods) and Faded Realms (67 mods), cloud commit **da4f394**. All other entries and loader blocks are preserved. Manifest safety validation and GitHub CI pass: https://github.com/FadedMods/faded-mod-installer-cloud/actions/runs/37043787251.
+
+Both public raw catalogs report 1.1.0 and the same asset hash. The actual installer downloaded and prepared the public ZIP successfully. Its JAR hash matches the final native-tested JAR and the local playable copy. Existing catalog URLs remain unchanged; users click Refresh Mod List. No remote server files were uploaded and no remote servers were restarted.
 
 ---
 
