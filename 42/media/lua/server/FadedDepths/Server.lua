@@ -12,7 +12,9 @@ local function sandboxArgs()
         snap.seedPolicy, snap.fixedSeed, snap.difficulty, snap.maxActiveFloors,
         snap.zombieBudget, snap.lootBudget, snap.packetBudget, snap.opsPerTick,
         snap.transitionTimeout, snap.allowRegenerate, snap.debug,
-        snap.entranceX, snap.entranceY, snap.entranceZ
+        snap.entranceX, snap.entranceY, snap.entranceZ,
+        snap.maxDepth, snap.hiddenEntrances, snap.dungeonDeathSave,
+        snap.ecologyEnabled, snap.animalBudget, snap.repeatableExpeditions, snap.undergroundHazards
 end
 
 local function worldId()
@@ -87,24 +89,58 @@ local function onClientCommand(module, command, player, args)
         return
     end
     args = args or {}
+    if not player then return end
     local username = player and player.getUsername and player:getUsername() or "player"
     if not FadedDepths.Java.isAvailable() then
         send(player, "Error", { reason = "JavaUnavailable" })
         return
     end
+    if command == "Survey" then
+        local ok, floorId, title, rooms, nodes, exits, x, y, width, height, air, band, flood,
+            powered, ventilated, drained, explored, totalRooms = FadedDepths.Java._javaSurvey(username)
+        if ok == 1 or ok == true then
+            send(player, "Survey", { floorId = floorId, title = title, rooms = rooms, nodes = nodes, exits = exits,
+                x = x, y = y, width = width, height = height, air = air, band = band, flood = flood,
+                powered = powered, ventilated = ventilated, drained = drained, explored = explored, totalRooms = totalRooms })
+        elseif floorId ~= "survey-cooldown" then
+            send(player, "SurveyClosed", { reason = tostring(floorId or "outside-depths") })
+        end
+        return
+    end
+    if command == "StartNode" then
+        local ok, reason, ticket, seconds = FadedDepths.Java._javaStartNode(username, tostring(args.nodeId or ""))
+        send(player, "NodeWork", { ok = ok == 1 or ok == true, reason = reason, ticket = ticket, seconds = seconds })
+        return
+    end
+    if command == "CompleteNode" then
+        local ok, reason, items, delivered = FadedDepths.Java._javaCompleteNode(username, tostring(args.ticket or ""))
+        send(player, "NodeResult", { ok = ok == 1 or ok == true, reason = reason, items = items, delivered = delivered })
+        return
+    end
     if command == "RequestEntrance" then
-        local ok, sessionId, floorId, digest, state = FadedDepths.Java._javaRequestEntrance(username)
+        local px = player and player.getX and player:getX() or args.x or 0
+        local py = player and player.getY and player:getY() or args.y or 0
+        local pz = player and player.getZ and player:getZ() or args.z or 0
+        local ok, sessionId, floorId, digest, state, title, danger = FadedDepths.Java._javaRequestEntrance(
+            username, tostring(args.entranceId or ""), tonumber(px) or 0, tonumber(py) or 0, tonumber(pz) or 0)
         send(player, "Transition", {
             ok = ok == 1 or ok == true,
             sessionId = tostring(sessionId or ""),
             floorId = tostring(floorId or ""),
             digest = tostring(digest or ""),
             state = tostring(state or ""),
+            title = tostring(title or ""),
+            danger = danger == 1 or danger == true,
         })
         return
     end
+    if command == "BeginExpedition" then
+        local ok, runId = FadedDepths.Java._javaBeginExpedition(username)
+        send(player, "Expedition", { ok = ok == 1 or ok == true, runId = runId })
+        return
+    end
     if command == "RequestTransition" then
-        local ok, sessionId, floorId, digest, state = FadedDepths.Java._javaRequestTransition(
+        local ok, sessionId, floorId, digest, state, title, danger = FadedDepths.Java._javaRequestTransition(
             username, tostring(args.floorId or ""), tonumber(args.delta) or 1)
         send(player, "Transition", {
             ok = ok == 1 or ok == true,
@@ -112,6 +148,8 @@ local function onClientCommand(module, command, player, args)
             floorId = tostring(floorId or ""),
             digest = tostring(digest or ""),
             state = tostring(state or ""),
+            title = tostring(title or ""),
+            danger = danger == 1 or danger == true,
         })
         return
     end
@@ -119,17 +157,15 @@ local function onClientCommand(module, command, player, args)
         local ok, state = FadedDepths.Java._javaClientReady(
             tostring(args.sessionId or ""), username, tostring(args.digest or ""))
         if ok == 1 or ok == true then
-            local tok, floorId, digest, x, y, z = FadedDepths.Java._javaTransfer(tostring(args.sessionId or ""))
+            local tok, floorId, digest, x, y, z, title, danger, rewards = FadedDepths.Java._javaTransfer(tostring(args.sessionId or ""))
             if tok == 1 or tok == true then
-                if player and player.setX then
-                    player:setX(x)
-                    player:setY(y)
-                    player:setZ(z)
-                end
                 send(player, "Arrive", {
                     floorId = tostring(floorId or ""),
                     digest = tostring(digest or ""),
                     x = x, y = y, z = z,
+                    title = tostring(title or ""),
+                    danger = danger == 1 or danger == true,
+                    rewards = tostring(rewards or ""),
                 })
             else
                 send(player, "Wait", { reason = tostring(floorId or "not-ready") })
@@ -163,4 +199,7 @@ end
 Events.OnInitWorld.Add(initWorld)
 Events.OnSave.Add(onSave)
 Events.OnTick.Add(onTick)
+Events.EveryOneMinute.Add(function()
+    if FadedDepths.Java.isAvailable() then FadedDepths.Java._javaEnvironmentMinute() end
+end)
 Events.OnClientCommand.Add(onClientCommand)

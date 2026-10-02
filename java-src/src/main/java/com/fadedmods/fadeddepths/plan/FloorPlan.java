@@ -36,6 +36,10 @@ public final class FloorPlan {
     public int exitRoomId = -1;
     public String parentFloorId = "";
     public String childFloorId = "";
+    /** Derived from depth; not part of the baked binary. */
+    public String themeId = "";
+    public boolean danger;
+    public boolean rest;
 
     public RoomNode roomById(int id) {
         for (RoomNode room : rooms) {
@@ -93,6 +97,13 @@ public final class FloorPlan {
         }
         for (TransitionMark mark : transitions) {
             builder.append('T').append(mark.id).append('@').append(mark.x).append(',').append(mark.y);
+        }
+        if (generatorVersion >= 3) {
+            for (TileOp tile : tiles) {
+                builder.append('|').append(tile.x).append(',').append(tile.y).append(',').append(tile.z)
+                        .append(':').append(tile.kind).append(':').append(tile.sprite).append(':').append(tile.role);
+            }
+            for (TransitionMark mark : transitions) builder.append('|').append(mark.z).append(':').append(mark.targetDepthDelta);
         }
         return FadedDepths.sha256Hex(builder.toString());
     }
@@ -162,6 +173,11 @@ public final class FloorPlan {
         plan.exitRoomId = in.readInt();
         plan.parentFloorId = RoomNode.readUtf(in);
         plan.childFloorId = RoomNode.readUtf(in);
+        com.fadedmods.fadeddepths.dungeon.FloorTheme theme =
+                com.fadedmods.fadeddepths.dungeon.FloorCatalog.themeFor(plan.depth, plan.kind);
+        plan.themeId = theme.id;
+        plan.danger = com.fadedmods.fadeddepths.dungeon.FloorCatalog.isDanger(plan.depth);
+        plan.rest = com.fadedmods.fadeddepths.dungeon.FloorCatalog.isRest(plan.depth);
         return plan;
     }
 

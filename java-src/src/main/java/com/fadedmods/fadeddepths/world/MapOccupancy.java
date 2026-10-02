@@ -53,6 +53,11 @@ public final class MapOccupancy {
         return probe != null && probe.cellHasMapData(cellX, cellY);
     }
 
+    /** B42 NOT_LOADED is a null grid slot, not proof of authored map data. */
+    public static boolean presenceOwnsCell(String presence) {
+        return !"OUT_OF_BOUNDS".equals(presence) && !"NOT_LOADED".equals(presence);
+    }
+
     public static String describe(int cellX, int cellY) {
         Band band = reservedBy(cellX, cellY);
         if (band != null) {

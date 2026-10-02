@@ -47,31 +47,31 @@ option FadedDepths.Difficulty
 
 option FadedDepths.MaxActiveFloors
 {
-    type = integer, default = 4, min = 1, max = 16,
+    type = integer, default = 3, min = 1, max = 8,
     page = FadedDepthsPerformance, translation = FadedDepths_MaxActiveFloors,
 }
 
 option FadedDepths.ZombieBudget
 {
-    type = integer, default = 48, min = 0, max = 400,
+    type = integer, default = 32, min = 0, max = 200,
     page = FadedDepthsPerformance, translation = FadedDepths_ZombieBudget,
 }
 
 option FadedDepths.LootBudget
 {
-    type = integer, default = 32, min = 0, max = 400,
+    type = integer, default = 24, min = 0, max = 200,
     page = FadedDepthsPerformance, translation = FadedDepths_LootBudget,
 }
 
 option FadedDepths.PacketBudget
 {
-    type = integer, default = 24, min = 1, max = 200,
+    type = integer, default = 16, min = 1, max = 80,
     page = FadedDepthsPerformance, translation = FadedDepths_PacketBudget,
 }
 
 option FadedDepths.OpsPerTick
 {
-    type = integer, default = 48, min = 1, max = 400,
+    type = integer, default = 32, min = 1, max = 120,
     page = FadedDepthsPerformance, translation = FadedDepths_OpsPerTick,
 }
 
@@ -109,4 +109,46 @@ option FadedDepths.EntranceZ
 {
     type = integer, default = 0, min = -32, max = 8,
     page = FadedDepthsAdmin, translation = FadedDepths_EntranceZ,
+}
+
+option FadedDepths.MaxDepth
+{
+    type = integer, default = 64, min = 8, max = 128,
+    page = FadedDepthsGeneral, translation = FadedDepths_MaxDepth,
+}
+
+option FadedDepths.HiddenEntrances
+{
+    type = boolean, default = true,
+    page = FadedDepthsGeneral, translation = FadedDepths_HiddenEntrances,
+}
+
+option FadedDepths.DungeonDeathSave
+{
+    type = boolean, default = true,
+    page = FadedDepthsGeneral, translation = FadedDepths_DungeonDeathSave,
+}
+
+option FadedDepths.EcologyEnabled
+{
+    type = boolean, default = true,
+    page = FadedDepthsGeneral, translation = FadedDepths_EcologyEnabled,
+}
+
+option FadedDepths.AnimalBudget
+{
+    type = integer, default = 4, min = 0, max = 16,
+    page = FadedDepthsPerformance, translation = FadedDepths_AnimalBudget,
+}
+
+option FadedDepths.RepeatableExpeditions
+{
+    type = boolean, default = true,
+    page = FadedDepthsGeneral, translation = FadedDepths_RepeatableExpeditions,
+}
+
+option FadedDepths.UndergroundHazards
+{
+    type = boolean, default = true,
+    page = FadedDepthsGeneral, translation = FadedDepths_UndergroundHazards,
 }

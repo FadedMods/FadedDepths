@@ -6,9 +6,27 @@ require "FadedDepths/FadedDepths"
 require "FadedDepths/Sandbox"
 require "FadedDepths/Client"
 
+local function nearbyCatalog(square)
+    if not square or not FadedDepths.Java or not FadedDepths.Java.isAvailable then
+        return nil
+    end
+    if not FadedDepths.Java.isAvailable() or type(FadedDepths.Java._javaNearbyEntrance) ~= "function" then
+        return nil
+    end
+    local ok, id, label, kind, town = FadedDepths.Java._javaNearbyEntrance(square:getX(), square:getY(), square:getZ() or 0)
+    if ok == 1 or ok == true then
+        return { id = tostring(id or ""), label = tostring(label or ""), kind = tostring(kind or ""), town = tostring(town or "") }
+    end
+    return nil
+end
+
 local function nearEntrance(square)
     if not square then
         return false
+    end
+    local catalog = nearbyCatalog(square)
+    if catalog then
+        return catalog
     end
     local snap = FadedDepths.Sandbox and FadedDepths.Sandbox.snapshot and FadedDepths.Sandbox.snapshot() or nil
     local ex = snap and snap.entranceX or 12811
@@ -29,15 +47,10 @@ local function nearEntrance(square)
             if data and data["FadedDepths"] then
                 local kind = data["FadedDepths.kind"]
                 if kind == "STAIR" or kind == "entrance" or data["FadedDepths.role"] == "entrance"
-                    or data["FadedDepths.role"] == "stairs" or data["FadedDepths.role"] == "elevator" then
+                    or data["FadedDepths.role"] == "stairs" or data["FadedDepths.role"] == "elevator"
+                    or data["FadedDepths.role"] == "hidden_exit" then
                     return obj
                 end
-            end
-        end
-        if obj and obj.getName then
-            local name = tostring(obj:getName() or "")
-            if name:find("FadedDepths", 1, true) then
-                return obj
             end
         end
     end
@@ -45,28 +58,64 @@ local function nearEntrance(square)
 end
 
 local function onFill(playerIndex, context, worldobjects, test)
+    if test then return end
     local square = nil
     if worldobjects and worldobjects[1] and worldobjects[1].getSquare then
         square = worldobjects[1]:getSquare()
     end
-    if not nearEntrance(square) then
+    local entrance = nearEntrance(square)
+    local player = getSpecificPlayer(playerIndex)
+    if player and player:getZ()<0 and FadedDepths.Client.floorId and FadedDepths.Client.floorId~="" then
+        context:addOption(FadedDepths.getText("ContextMenu_FadedDepths_Survey", "Underground survey"),
+            nil, function() FadedDepthsUndergroundPanel.show() end)
+    end
+    if not entrance then
         return
     end
-    context:addOption(FadedDepths.getText("ContextMenu_FadedDepths_Enter", "Enter Faded Depths"),
-        square, function()
-            FadedDepths.Client.requestEntrance()
+    local enterLabel = FadedDepths.getText("ContextMenu_FadedDepths_Enter", "Enter Faded Depths")
+    if type(entrance) == "table" and entrance.label and entrance.label ~= "" then
+        enterLabel = FadedDepths.getText("ContextMenu_FadedDepths_EnterHidden", "Descend: ") .. entrance.label
+    end
+    if not player or player:getZ() >= 0 then
+        context:addOption(enterLabel, square, function()
+            FadedDepths.Client.requestEntrance(type(entrance) == "table" and entrance.id or "")
         end)
-    if FadedDepths.Client.floorId and FadedDepths.Client.floorId ~= "" then
-        context:addOption(FadedDepths.getText("ContextMenu_FadedDepths_Deeper", "Descend to the next floor"),
+    end
+    if not (FadedDepths.Client.floorId and FadedDepths.Client.floorId ~= "") then
+        context:addOption(FadedDepths.getText("ContextMenu_FadedDepths_NewExpedition", "Begin a new descent"),
             square, function()
-                FadedDepths.Client.requestTransition(FadedDepths.Client.floorId, 1)
-            end)
-        context:addOption(FadedDepths.getText("ContextMenu_FadedDepths_Up", "Return toward the surface"),
-            square, function()
-                FadedDepths.Client.requestTransition(FadedDepths.Client.floorId, -1)
+                FadedDepths.Client.beginExpedition()
             end)
     end
-    local player = getSpecificPlayer(playerIndex)
+    if player and player:getZ()<0 and FadedDepths.Client.floorId and FadedDepths.Client.floorId ~= "" then
+        local data=entrance.getModData and entrance:getModData() or nil
+        local delta=data and tonumber(data["FadedDepths.delta"]) or nil
+        if not delta and data then
+            local role=data["FadedDepths.role"]
+            delta=role=="entrance" and -1 or role=="hidden_exit" and -100 or 1
+        end
+        if delta and delta>0 then
+            context:addOption(FadedDepths.getText("ContextMenu_FadedDepths_Deeper", "Descend to the next floor"),
+                square, function() FadedDepths.Client.requestTransition(FadedDepths.Client.floorId,delta) end)
+        elseif delta and delta>-100 then
+            context:addOption(FadedDepths.getText("ContextMenu_FadedDepths_Up", "Return toward the surface"),
+                square, function() FadedDepths.Client.requestTransition(FadedDepths.Client.floorId,delta) end)
+        end
+        local objects = square.getObjects and square:getObjects() or nil
+        if objects then
+            for i = 0, objects:size() - 1 do
+                local obj = objects:get(i)
+                local data = obj and obj.getModData and obj:getModData() or nil
+                if data and data["FadedDepths.role"] == "hidden_exit" then
+                    context:addOption(FadedDepths.getText("ContextMenu_FadedDepths_HiddenExit",
+                        "Take the hidden exit (risky)"), square, function()
+                        FadedDepths.Client.requestTransition(FadedDepths.Client.floorId, -100)
+                    end)
+                    break
+                end
+            end
+        end
+    end
     local access = player and player.getAccessLevel and tostring(player:getAccessLevel()) or ""
     if access == "Admin" or access == "admin" then
         local admin = context:addOption(FadedDepths.getText("ContextMenu_FadedDepths_Admin", "Faded Depths Admin"), square, nil)

@@ -7,8 +7,10 @@ dist/
 runtime/
 *.class
 .idea/
+.vscode/
 *.iml
 .DS_Store
 Thumbs.db
 *.tmp
 *.partial
+__pycache__/

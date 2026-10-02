@@ -123,6 +123,11 @@ public final class ModuleLibrary {
         templates.add(ModuleTemplate.of("dungeon_utility", "dungeon", "utility", "tools", "boilerroom", 6, 5, 12, Dir.N));
         templates.add(ModuleTemplate.of("dungeon_objective", "dungeon", "objective", "military", "security", 8, 8, 6, Dir.S));
         templates.add(ModuleTemplate.of("dungeon_boss", "dungeon", "boss", "military", "prisoncell", 12, 10, 4, Dir.N));
+        templates.add(ModuleTemplate.of("dungeon_garden", "dungeon", "garden", "food", "kitchen", 8, 8, 12, Dir.N, Dir.S));
+        templates.add(ModuleTemplate.of("dungeon_grove", "dungeon", "grove", "food", "hall", 12, 10, 10, Dir.E, Dir.W));
+        templates.add(ModuleTemplate.of("dungeon_greenhouse", "dungeon", "greenhouse", "food", "hall", 10, 8, 8, Dir.S));
+        templates.add(ModuleTemplate.of("dungeon_nest", "dungeon", "nest", "junk", "warehouse", 8, 8, 8, Dir.W));
+        templates.add(ModuleTemplate.of("dungeon_shrine", "dungeon", "shrine", "medical", "church", 8, 8, 6, Dir.N));
         ModuleTemplate locked = ModuleTemplate.of("dungeon_locked", "dungeon", "storage", "military", "security", 6, 6, 8, Dir.W);
         locked.lockedBranch = true;
         templates.add(locked);

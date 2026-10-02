@@ -15,7 +15,13 @@ public enum TileKind {
     TRACK,
     LIGHT,
     UTILITY,
-    UNDERGROUND_FILL;
+    UNDERGROUND_FILL,
+    VEGETATION,
+    DECOR;
+
+    public boolean optional() {
+        return this == VEGETATION || this == DECOR || this == OBJECT || this == LIGHT;
+    }
 
     public boolean isWestWallFamily() {
         return this == WALL_W || this == DOOR_W || this == WINDOW_W;

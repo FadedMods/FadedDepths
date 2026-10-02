@@ -7,5 +7,9 @@
     "ContextMenu_FadedDepths_Generate": "Generate station / floor",
     "ContextMenu_FadedDepths_Inspect": "Inspect registry",
     "ContextMenu_FadedDepths_Evacuate": "Evacuate all players",
-    "ContextMenu_FadedDepths_Recover": "Recover player"
+    "ContextMenu_FadedDepths_Recover": "Recover player",
+    "ContextMenu_FadedDepths_EnterHidden": "Descend: ",
+    "ContextMenu_FadedDepths_NewExpedition": "Begin a new descent",
+    "ContextMenu_FadedDepths_HiddenExit": "Take the hidden exit (risky)",
+    "ContextMenu_FadedDepths_Survey": "Underground survey"
 }

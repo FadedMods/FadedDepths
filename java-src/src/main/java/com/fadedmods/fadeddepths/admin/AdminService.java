@@ -51,10 +51,11 @@ public final class AdminService {
         try {
             if ("station".equalsIgnoreCase(arg)) {
                 FloorRecord station = LouisvilleStationService.ensureStation(runtime, probe);
+                com.fadedmods.fadeddepths.lua.LuaBridge.enqueueCommit(runtime, station.floorId);
                 return "OK|station=" + station.floorId + "|digest=" + station.planDigest;
             }
             TransitionSession session = runtime.beginTransition(arg == null ? "admin" : arg, "station", 1);
-            runtime.markCommitted(session.toFloorId);
+            com.fadedmods.fadeddepths.lua.LuaBridge.enqueueCommit(runtime, session.toFloorId);
             return "OK|floor=" + session.toFloorId + "|digest=" + session.digest;
         } catch (RuntimeException failure) {
             return "ERR|" + failure.getMessage();
@@ -66,6 +67,8 @@ public final class AdminService {
             return "OK|floors=" + runtime.registry.floors.size()
                     + "|active=" + runtime.encounters.activeCount()
                     + "|queue=" + runtime.queue.depth()
+                    + "|maxDepth=" + runtime.registry.maxDepth
+                    + "|entrances=" + com.fadedmods.fadeddepths.entrance.HiddenEntranceCatalog.all().size()
                     + "|packets=" + runtime.packets.snapshot()
                     + "|" + runtime.diagnostics.snapshot();
         }

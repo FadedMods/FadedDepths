@@ -1,0 +1,83 @@
+{
+  "date": "2026-10-02",
+  "version": "1.1.0",
+  "status": "WIP",
+  "schema": 3,
+  "generator": 3,
+  "installedGameBuild": "42.21.0",
+  "installedJavaLoaderVersion": "0.6.0",
+  "minimumJavaLoaderVersion": "0.3.4",
+  "javaChecks": {
+    "core": 24,
+    "underground": 16,
+    "passed": 40
+  },
+  "otherChecks": [
+    "PZ API audit",
+    "No bundled game/Kahlua/Mixin classes",
+    "Exact packaged donor resource path",
+    "Lua syntax",
+    "Lua client interface smoke",
+    "EN JSON",
+    "ZIP root and paths",
+    "Installer prepare_mod_zip",
+    "Local playable parity"
+  ],
+  "dedicated": {
+    "run": "dedicated-smoke-20261002-132922",
+    "passed": true,
+    "boots": [
+      {
+        "phase": 0,
+        "outcome": "baseline-started",
+        "exitCode": 0
+      },
+      {
+        "phase": 1,
+        "outcome": "mid-save-restart-required",
+        "exitCode": 0
+      },
+      {
+        "phase": 2,
+        "outcome": "engine-commit-passed",
+        "exitCode": 0
+      },
+      {
+        "pluginSha256": "38807011c15a414b2dcce54bb9c964ac30d4db45a9f99cc80acaa0c434f58783",
+        "phase": 3,
+        "outcome": "engine-commit-passed",
+        "exitCode": 0
+      }
+    ],
+    "finalReplayMarkers": [
+      "FLOOR_OK floor=station room=true objects=3 x=51223 y=51216",
+      "FLOOR_OK floor=district-west-point/dungeon-1 room=true objects=3 x=51732 y=51216",
+      "FLOOR_OK floor=district-west-point/dungeon-1 room=true objects=3 x=51732 y=51216",
+      "FLOOR_OK floor=cavern-fallas-lake/dungeon-4 room=true objects=3 x=52756 y=51216",
+      "ENGINE_COMMIT_OK donors=3 metadata=true replay=true"
+    ],
+    "method": "Isolated native server with synthetic test members. Baseline save, mid-save addition, restart/native donor commit, saved replay. Final replay rerun with the final release JAR."
+  },
+  "pluginSha256": "38807011c15a414b2dcce54bb9c964ac30d4db45a9f99cc80acaa0c434f58783",
+  "package": {
+    "id": "FadedDepths",
+    "server_mod_id": "FadedDepths",
+    "name": "Faded Depths",
+    "version": "1.1.0",
+    "description": "WIP Java-first underground expansion for Build 42.20.4 / 42.21.0: town sewers, caverns, restored utilities, finite mining, air quality and a custom ClearViewUI-style survey. Server-authoritative SAFE_INSTANCE placement. Requires Faded Java Loader Bridge. Mods= only; never add FadedDepths to Map=.",
+    "uncompressed_size_bytes": 8016357,
+    "required_free_bytes": 552680078,
+    "download_url": "https://github.com/FadedMods/faded-mod-installer-cloud/releases/download/mod-assets-2026-10-02-fadeddepths-1-1-0/FadedDepths-v1.1.0.zip",
+    "zip_name": "FadedDepths-v1.1.0.zip",
+    "size_bytes": 7792809,
+    "sha256": "c636867d749f3a6b5b5a959d33e0bee96e1ea27ad92b204fe72c78a717d1a25e"
+  },
+  "notProven": [
+    "Human single-player streaming and descent",
+    "Human lighting and pathfinding",
+    "Human death-save",
+    "Two real multiplayer clients",
+    "Combined Knox Reborn/RVs/Into The River gameplay"
+  ],
+  "deployment": "Local playable synced. No remote server upload or restart."
+}

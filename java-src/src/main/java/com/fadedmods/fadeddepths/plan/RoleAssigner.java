@@ -21,7 +21,12 @@ public final class RoleAssigner {
             new Role("utility", "Utility", "tools", "boilerroom", 6, false, false),
             new Role("office", "Office", "office", "office", 6, false, false),
             new Role("objective", "Objective Vault", "military", "security", 8, true, true),
-            new Role("boss", "Containment", "military", "prisoncell", 16, true, true)
+            new Role("boss", "Containment", "military", "prisoncell", 16, true, true),
+            new Role("garden", "Underground Garden", "food", "kitchen", 9, false, false),
+            new Role("grove", "Root Grove", "food", "hall", 12, false, false),
+            new Role("greenhouse", "Glasshouse", "food", "hall", 10, false, false),
+            new Role("nest", "Animal Nest", "junk", "warehouse", 8, false, false),
+            new Role("shrine", "Quiet Shrine", "medical", "church", 8, false, true)
     );
 
     public static final List<Role> STATION_ROLES = List.of(
@@ -94,13 +99,24 @@ public final class RoleAssigner {
             }
         }
         if (kind == FloorKind.DUNGEON && order.size() >= 2) {
-            RoomNode boss = order.get(1);
-            if (depth >= 2 && boss.area() >= 12) {
-                boss.role = "boss";
-                boss.loot = "military";
-                boss.roomDefName = "prisoncell";
-                boss.objective = true;
-                boss.mandatory = true;
+            com.fadedmods.fadeddepths.dungeon.FloorTheme theme =
+                    com.fadedmods.fadeddepths.dungeon.FloorCatalog.themeFor(depth, kind);
+            RoomNode feature = order.get(1);
+            feature.role = theme.primaryRole;
+            if ("boss".equals(theme.primaryRole) || com.fadedmods.fadeddepths.dungeon.FloorCatalog.isDanger(depth)) {
+                feature.loot = "military";
+                feature.roomDefName = "prisoncell";
+                feature.objective = true;
+                feature.mandatory = true;
+                feature.role = "boss";
+            } else if ("garden".equals(theme.primaryRole) || "grove".equals(theme.primaryRole)
+                    || "greenhouse".equals(theme.primaryRole)) {
+                feature.loot = "food";
+                feature.roomDefName = "hall";
+            }
+            if (order.size() >= 3) {
+                RoomNode second = order.get(2);
+                second.role = theme.secondaryRole;
             }
         }
     }

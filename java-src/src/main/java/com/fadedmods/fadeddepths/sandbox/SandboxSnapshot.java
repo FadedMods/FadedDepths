@@ -4,6 +4,7 @@ import com.fadedmods.fadeddepths.FadedDepths;
 import com.fadedmods.fadeddepths.place.PlacementMode;
 
 public final class SandboxSnapshot {
+    public boolean undergroundHazards = true;
     public boolean enabled = true;
     public PlacementMode placementMode = PlacementMode.SAFE_INSTANCE;
     public boolean dungeonEnabled = true;
@@ -23,6 +24,12 @@ public final class SandboxSnapshot {
     public int entranceX = FadedDepths.LOUISVILLE_STATION_X;
     public int entranceY = FadedDepths.LOUISVILLE_STATION_Y;
     public int entranceZ;
+    public int maxDepth = FadedDepths.DEFAULT_MAX_DEPTH;
+    public boolean hiddenEntrances = true;
+    public boolean dungeonDeathSave = true;
+    public boolean ecologyEnabled = true;
+    public int animalBudget = FadedDepths.DEFAULT_ANIMAL_BUDGET;
+    public boolean repeatableExpeditions = true;
 
     public enum SeedPolicy {
         AUTO,

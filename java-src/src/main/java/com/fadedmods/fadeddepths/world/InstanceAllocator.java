@@ -25,7 +25,7 @@ public final class InstanceAllocator {
         Set<String> used = occupiedCells(registry);
         int index = Math.max(0, registry.nextInstanceIndex);
         for (int attempt = 0; attempt < 4096; attempt++) {
-            int cellX = FadedDepths.INSTANCE_CELL_ORIGIN_X + (index * FadedDepths.INSTANCE_CELL_STRIDE);
+            int cellX = FadedDepths.INSTANCE_CELL_ORIGIN_X + ((index % 32) * FadedDepths.INSTANCE_CELL_STRIDE);
             int cellY = FadedDepths.INSTANCE_CELL_ORIGIN_Y + ((index / 32) * FadedDepths.INSTANCE_CELL_STRIDE);
             String key = cellX + ":" + cellY;
             if (!used.contains(key) && !MapOccupancy.isOccupied(cellX, cellY, probe)) {
@@ -51,6 +51,13 @@ public final class InstanceAllocator {
         Set<String> used = new HashSet<>();
         for (FloorRecord record : registry.floors.values()) {
             used.add(record.cellX + ":" + record.cellY);
+            // Older plans used 300-tile cell math. Protect their actual, fixed
+            // world footprint as well as their original reservation ID.
+            int x0 = Math.floorDiv(record.originX, FadedDepths.CELL_SIZE_TILES);
+            int y0 = Math.floorDiv(record.originY, FadedDepths.CELL_SIZE_TILES);
+            int x1 = Math.floorDiv(record.originX + record.width, FadedDepths.CELL_SIZE_TILES);
+            int y1 = Math.floorDiv(record.originY + record.height, FadedDepths.CELL_SIZE_TILES);
+            for (int x = x0; x <= x1; x++) for (int y = y0; y <= y1; y++) used.add(x + ":" + y);
         }
         return used;
     }

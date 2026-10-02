@@ -66,7 +66,27 @@ public final class EncounterDirector {
 
     public int scaledBudget(FloorRecord record) {
         int scale = 1 + Math.max(0, record.depth);
-        return Math.min(zombieBudget, Math.max(4, zombieBudget / 2 + scale * 4));
+        int base = Math.min(zombieBudget, Math.max(4, zombieBudget / 2 + scale * 3));
+        if (record.plan != null && record.plan.rest) {
+            return Math.max(0, base / 4);
+        }
+        if (record.plan != null && record.plan.danger) {
+            return Math.min(zombieBudget, base + 8);
+        }
+        return base;
+    }
+
+    public int animalBudget(FloorRecord record, int cap) {
+        if (record == null || record.plan == null) {
+            return 0;
+        }
+        int total = 0;
+        for (ZoneMark zone : record.plan.encounterZones) {
+            if ("animal".equals(zone.type)) {
+                total += Math.max(0, zone.budget);
+            }
+        }
+        return Math.min(Math.max(0, cap), total);
     }
 
     public boolean isActive(String floorId) {

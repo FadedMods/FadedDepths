@@ -156,8 +156,9 @@ public final class FloorRecord {
         List<String> keys = new ArrayList<>();
         int x0 = originX;
         int y0 = originY;
-        int x1 = originX + Math.max(1, width) - 1;
-        int y1 = originY + Math.max(1, height) - 1;
+        // BSP edge walls occupy the inclusive eastern/southern boundary.
+        int x1 = originX + Math.max(1, width);
+        int y1 = originY + Math.max(1, height);
         int cx0 = Math.floorDiv(x0, 8);
         int cy0 = Math.floorDiv(y0, 8);
         int cx1 = Math.floorDiv(x1, 8);

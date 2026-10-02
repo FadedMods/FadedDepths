@@ -46,6 +46,15 @@ public final class DepthsSelfTest {
         migrationExistingSave();
         restartDoesNotMoveFloors();
         packetBudget();
+        hiddenEntranceCatalog();
+        floorCatalogExtent();
+        ecologyAndHiddenExit();
+        rewardsOncePerExpedition();
+        deathSavePolicy();
+        schema2RoundTrip();
+        maxDepthHandsOffToSurface();
+        occupancyLeavesSuspend();
+        queueDedup();
         if (failed > 0) {
             throw new IllegalStateException("Faded Depths self-test failed " + failed + " / " + (passed + failed));
         }
@@ -274,6 +283,170 @@ public final class DepthsSelfTest {
         FloorRecord again = runtime.reserveOrGet("dungeon-1", FloorKind.DUNGEON, 1, "");
         require(again.originX == x && again.originY == y, "committed coordinates moved");
         pass("restartDoesNotMoveFloors");
+    }
+
+    private static void hiddenEntranceCatalog() {
+        var catalog = com.fadedmods.fadeddepths.entrance.HiddenEntranceCatalog.all();
+        require(catalog.size() >= 30, "need map-wide hidden entrances");
+        var official = com.fadedmods.fadeddepths.entrance.HiddenEntranceCatalog.official();
+        require(official.x == FadedDepths.LOUISVILLE_STATION_X, "official station x");
+        var near = com.fadedmods.fadeddepths.entrance.HiddenEntranceCatalog.nearest(
+                FadedDepths.LOUISVILLE_STATION_X, FadedDepths.LOUISVILLE_STATION_Y, 0);
+        require(near != null && near.official, "station must resolve");
+        var rosewood = com.fadedmods.fadeddepths.entrance.HiddenEntranceCatalog.nearest(8135, 11522, 0);
+        require(rosewood != null && "rosewood_fire".equals(rosewood.id), "rosewood hatch");
+        var far = com.fadedmods.fadeddepths.entrance.HiddenEntranceCatalog.nearest(50, 50, 0);
+        require(far == null, "empty wilderness is not an entrance");
+        java.util.Set<String> ids = new java.util.HashSet<>();
+        for (var entrance : catalog) {
+            require(ids.add(entrance.id), "duplicate entrance id " + entrance.id);
+        }
+        pass("hiddenEntranceCatalog");
+    }
+
+    private static void floorCatalogExtent() {
+        require(com.fadedmods.fadeddepths.dungeon.FloorCatalog.DEFAULT_MAX_DEPTH == 64, "default 64 floors");
+        require(com.fadedmods.fadeddepths.dungeon.FloorCatalog.isDanger(10), "floor 10 danger");
+        require(com.fadedmods.fadeddepths.dungeon.FloorCatalog.isDanger(20), "floor 20 danger");
+        require(!com.fadedmods.fadeddepths.dungeon.FloorCatalog.isDanger(1), "floor 1 not danger");
+        require(com.fadedmods.fadeddepths.dungeon.FloorCatalog.isRest(16)
+                || "sanctuary".equals(com.fadedmods.fadeddepths.dungeon.FloorCatalog.themeFor(16,
+                FloorKind.DUNGEON).id), "sanctuary cycle");
+        java.util.Set<String> titles = new java.util.HashSet<>();
+        for (int depth = 1; depth <= 64; depth++) {
+            titles.add(com.fadedmods.fadeddepths.dungeon.FloorCatalog.title(depth, FloorKind.DUNGEON));
+        }
+        require(titles.size() == 64, "each depth has a distinct title");
+        pass("floorCatalogExtent");
+    }
+
+    private static void ecologyAndHiddenExit() {
+        ModuleLibrary library = new ModuleLibrary();
+        FloorGenerator generator = new FloorGenerator(library);
+        FloorPlan grove = generator.generateValidated(FloorGenerator.Request.dungeon(
+                "dungeon-12", 12, 99L, 60016, 60016, 200, 200, "dungeon-11"));
+        require("grove".equals(grove.themeId), "depth 12 is grove");
+        int plants = 0;
+        int animals = 0;
+        for (var tile : grove.tiles) {
+            if (tile.kind == com.fadedmods.fadeddepths.plan.TileKind.VEGETATION) {
+                plants++;
+            }
+        }
+        for (var zone : grove.encounterZones) {
+            if ("animal".equals(zone.type)) {
+                animals += zone.budget;
+            }
+        }
+        require(plants > 0, "grove must stamp plants");
+        require(animals > 0, "grove must stamp animal zones");
+        FloorPlan third = generator.generateValidated(FloorGenerator.Request.dungeon(
+                "dungeon-3", 3, 99L, 60616, 60016, 202, 200, "dungeon-2"));
+        require(third.transitions.stream().anyMatch(mark -> "hidden_exit".equals(mark.kind)),
+                "floor 3 should offer a hidden exit");
+        pass("ecologyAndHiddenExit");
+    }
+
+    private static void rewardsOncePerExpedition() {
+        FloorRecord floor = new FloorRecord();
+        floor.floorId = "dungeon-4";
+        floor.depth = 4;
+        floor.kind = FloorKind.DUNGEON;
+        com.fadedmods.fadeddepths.persist.PlayerProgress progress =
+                new com.fadedmods.fadeddepths.persist.PlayerProgress();
+        progress.username = "Ada";
+        progress.runId = 1;
+        var first = com.fadedmods.fadeddepths.dungeon.RewardService.grant(progress, floor, 1, 7L, "Ada");
+        var second = com.fadedmods.fadeddepths.dungeon.RewardService.grant(progress, floor, 1, 7L, "Ada");
+        require(!first.isEmpty(), "first clear grants items");
+        require(second.isEmpty(), "repeat clear on same run grants nothing");
+        progress.runId = 2;
+        var third = com.fadedmods.fadeddepths.dungeon.RewardService.grant(progress, floor, 1, 7L, "Ada");
+        require(!third.isEmpty(), "new expedition can claim again");
+        var danger = com.fadedmods.fadeddepths.dungeon.RewardService.pick(floor, 2, 7L, 1);
+        FloorRecord ten = new FloorRecord();
+        ten.floorId = "dungeon-10";
+        ten.depth = 10;
+        ten.kind = FloorKind.DUNGEON;
+        var rare = com.fadedmods.fadeddepths.dungeon.RewardService.pick(ten, 2, 7L, 1);
+        require(rare.size() > danger.size(), "danger floors pay more");
+        pass("rewardsOncePerExpedition");
+    }
+
+    private static void deathSavePolicy() {
+        FloorRecord normal = new FloorRecord();
+        normal.depth = 3;
+        FloorRecord danger = new FloorRecord();
+        danger.depth = 10;
+        require(com.fadedmods.fadeddepths.dungeon.DeathService.shouldSave(normal, true), "normal floor saves");
+        require(!com.fadedmods.fadeddepths.dungeon.DeathService.shouldSave(danger, true), "danger floor is lethal");
+        require(!com.fadedmods.fadeddepths.dungeon.DeathService.shouldSave(normal, false), "sandbox can disable saves");
+        require(com.fadedmods.fadeddepths.dungeon.DeathService.inInstanceCell(60016, 60016), "instance cell 200,200");
+        require(!com.fadedmods.fadeddepths.dungeon.DeathService.inInstanceCell(12811, 2472), "louisville is not instance");
+        pass("deathSavePolicy");
+    }
+
+    private static void schema2RoundTrip() throws Exception {
+        Path dir = Files.createTempDirectory("faded-depths-schema2");
+        Path file = dir.resolve("faded_depths.bin");
+        DepthsRuntime runtime = new DepthsRuntime();
+        runtime.setStore(file);
+        runtime.registry.worldId = "schema2";
+        runtime.registry.worldSeed = 8L;
+        runtime.registry.maxDepth = 64;
+        var progress = runtime.progressFor("Ada");
+        progress.deepestFloor = 5;
+        progress.claim("dungeon-1");
+        FloorRecord floor = runtime.reserveOrGet("dungeon-1", FloorKind.DUNGEON, 1, "");
+        runtime.generateNow(floor);
+        runtime.persist();
+        DepthsRegistry loaded = new AtomicRegistryStore(file).load();
+        require(loaded.schemaVersion == FadedDepths.SCHEMA_VERSION, "schema 2");
+        require(loaded.maxDepth == 64, "maxDepth persisted");
+        require(loaded.progressFor("Ada").hasClaimed("dungeon-1"), "reward claim persisted");
+        pass("schema2RoundTrip");
+    }
+
+    private static void maxDepthHandsOffToSurface() {
+        DepthsRuntime runtime = new DepthsRuntime();
+        runtime.registry.worldSeed = 4L;
+        runtime.registry.restartRequired = false;
+        runtime.sandbox.enabled = true;
+        runtime.sandbox.maxDepth = 8;
+        runtime.registry.maxDepth = 8;
+        FloorRecord last = runtime.reserveOrGet("dungeon-8", FloorKind.DUNGEON, 8, "dungeon-7");
+        runtime.generateNow(last);
+        runtime.markCommitted("dungeon-8");
+        TransitionSession session = runtime.beginTransition("Ada", "dungeon-8", 1);
+        require(session.surface, "past max depth must surface");
+        require(session.toFloorId.isEmpty(), "no floor 9");
+        pass("maxDepthHandsOffToSurface");
+    }
+
+    private static void occupancyLeavesSuspend() {
+        DepthsRuntime runtime = new DepthsRuntime();
+        runtime.registry.worldSeed = 2L;
+        runtime.registry.restartRequired = false;
+        TransitionSession enter = runtime.beginTransition("Ada", "", 1);
+        runtime.markCommitted(enter.toFloorId);
+        runtime.clientReady(enter.sessionId, "Ada", enter.digest);
+        runtime.transferIfReady(enter);
+        FloorRecord floor = runtime.registry.requireFloor(enter.toFloorId);
+        require(floor.occupancy >= 1, "occupancy after arrive");
+        runtime.leaveFloor("Ada", floor.floorId);
+        require(floor.occupancy == 0, "occupancy after leave");
+        require(floor.state == FloorState.INACTIVE, "idle floor suspends");
+        pass("occupancyLeavesSuspend");
+    }
+
+    private static void queueDedup() {
+        var queue = new com.fadedmods.fadeddepths.world.SquareBudgetQueue();
+        var tiles = List.of(new com.fadedmods.fadeddepths.plan.TileOp(1, 1, -1,
+                com.fadedmods.fadeddepths.plan.TileKind.FLOOR, "floors_interior_tilesandwood_01_0"));
+        queue.enqueue("dungeon-1", tiles);
+        queue.enqueue("dungeon-1", tiles);
+        require(queue.depth() == 1, "duplicate floor commit must be ignored");
+        pass("queueDedup");
     }
 
     private static void packetBudget() {

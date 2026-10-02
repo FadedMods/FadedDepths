@@ -1,27 +1,68 @@
+# Current operational truth - 2026-10-02
+
+Version **1.1.0 WIP**, schema **3**, generator **3**, plugin `faded.fadeddepths`, JAR `42/java/FadedDepths-1.1.0.jar`. The previous public Main/Faded Realms release was 1.0.3; the old unpublished-1.0.0 statements below are historical.
+
+All three fully authorized donors contribute. Sewars supplies 1,380 manholes and three sounds; True Sewers supplies 19 outfalls, canal/catwalk and utility concepts plus two sounds; HydeCo supplies eight wells, air and finite mining concepts. New plans add utility and resource nodes. Town sewer/cavern branches, shared depletion, saved exploration, timed server-issued work tickets and custom ClearViewUI-style UI are implemented. See UNDERGROUND_INTEGRATION.md and DONOR_IMPORT.json.
+
+Java owns authority and native mutation. Clients require FJL/Bridge and matching files and display the survey/loading UI. No media/maps, Map= entry, tiledefs or new item registry IDs. Saved geometry never reshuffles. Instance reservations start at 200,200 with native 256-tile cell math; legacy 300-based origins stay fixed and their actual footprints stay reserved.
+
+Native commits now wait for chunk loading, attach squares through native storage, load inclusive edge walls, stamp operations, register encoded RoomID/BuildingID and reuse metadata. Room registration precedes bounded per-chunk room/navigation/lighting finalization. Pending destinations and occupied dedicated floors remain relevant. SP travel pins its streaming window until handoff, resets window bounds through native APIs and refuses an undersized window. SP streaming still needs human acceptance.
+
+Validation: 24 core + 16 underground Java checks pass, including 192 connected plans, schema 2 migration, concurrent/replayed work, explored-room filtering, legacy footprints and chunk preparation budgets. Installed PZ API/class/resource audit passes on **42.21.0** (42.20.4 remains a supported target); all shipped Lua parses and the mocked client smoke passes. UI preview is generated from actual Lua drawing calls.
+
+Live acceptance: all four isolated dedicated boots pass at runtime/dedicated-smoke-20261002-132922. They prove existing-save addition/restart and exercise every donor entrance type, native floor/room attachment, missing-actor rejection and saved digest/object-count replay. The final replay was repeated with the exact release JAR (SHA-256 38807011c15a414b2dcce54bb9c964ac30d4db45a9f99cc80acaa0c434f58783). See VALIDATION_1.1.0.json. Human descent, SP streaming, pathfinding/lighting, death-save and two real MP clients are **not** proven. Retain WIP in catalog/release text.
+
+Local playable destination: C:\Users\Luis\Zomboid\mods\FadedDepths via tools/sync-local.ps1 (/E, never /MIR; only stale FadedDepths JARs are removed). Canonical installer packager is in E:\Mod Projects\Faded Local Mod Installer\github-app-repo. Update only the existing FadedDepths objects in Main and Faded Realms after the live gate passes. Installer owner excludes routine OVH/Outback updates and restarts.
+
+Source work already present at task start included the schema-2 crawl, death/reward/ecology policies and unpublished documentation. It was preserved and incorporated, not reset. Release prepared: FadedDepths-v1.1.0.zip, 7,792,809 bytes, SHA-256 c636867d749f3a6b5b5a959d33e0bee96e1ea27ad92b204fe72c78a717d1a25e. Canonical installer preparation and local playable parity pass. Source publication and final catalog verification are recorded here once complete.
+
+---
+
+# Historical handoff (superseded by the current record above)
+
 # Faded Depths agent handoff
 
-Written 2026-08-31 for the next agent. This is the operational truth. `DESIGN.md` does not exist; do not invent one.
+**Closed 2026-09-01.** This is the operational truth. `DESIGN.md` does not exist; do not invent one.
 
 Read in this order: `AGENTS.md` → this file → `docs/ARCHITECTURE.md` → `docs/COMPATIBILITY.md` → `docs/RELEASE.md`.
 
-## What this project is
+## Where the mod is tonight
 
-A **Java-first Project Zomboid Build 42.20.4** mod that adds:
+Version **1.0.0 WIP**. Java-first PZ **42.20.4** dungeon. Not a map pack. Not on the Faded installer catalog.
 
-1. A procedurally generated zombie dungeon of basement floors.
-2. Loading-overlay party transitions between floors.
-3. A procedurally assembled underground Louisville train station.
-4. Dedicated-server authority.
-5. Safe add-to-existing-save (default `SAFE_INSTANCE`).
+| Copy | Path | State |
+| --- | --- | --- |
+| Source repo | `E:\Mod Projects\Faded Depths` | `master`, dirty working tree (see Git below) |
+| GitHub | `https://github.com/FadedMods/FadedDepths.git` | Last **pushed** commit `33a49fe`. Today's crawl work is **not committed**. |
+| Local playable | `C:\Users\Luis\Zomboid\mods\FadedDepths` | Synced 2026-09-01 (`.\tools\sync-local.ps1`, never `/MIR`) |
+| Staging | `E:\Faded Mod Staging\FadedDepths` | Playable WIP drop + `STAGING.txt` + `DISCORD-WIP-POST.txt` |
+| Installer catalog | `FadedMods/faded-mod-installer-cloud` | **Do not publish** until live mid-save, restart, and dedicated-server tests pass |
 
-It is **not** a map pack. It ships **no** `media/maps/` folder and **must not** be added to server `Map=`.
+Shipped identity is unchanged: folder/`mod.info` `FadedDepths`, FJL plugin `faded.fadeddepths`, JAR `42/java/FadedDepths-1.0.0.jar`, save `faded_depths.bin` (magic `FDEP`). Schema **2**, generator **2**.
 
-Working tree: `E:\Mod Projects\Faded Depths`  
-Git: `https://github.com/FadedMods/FadedDepths.git` (branch `master`)  
-Local playable copy: `C:\Users\Luis\Zomboid\mods\FadedDepths`  
-(`C:\Users\Luis\Zomboid` is a junction to `E:\PZ User Data\Zomboid`.)
+### Built and proven in this tree
 
-Latest source commit at handoff: `0c15d09` — instance cells moved off Knox/RVs/ITR.
+`cd java-src; .\gradlew.bat build installPlugin` — **passed** 2026-09-01.
+
+- `depthsSelfTest` — **24/24** (planner, registry, hidden catalog, 64-floor table, ecology stamps, rewards, death-save **policy**, schema 2, max-depth surface, occupancy suspend, queue dedup)
+- `pzTargetAudit` — PZ 42.20.4 surfaces including `die`/`Kill`, inventory grant, `IsoAnimal`
+- `verifyNoBundledGameClasses` — clean JAR
+- `luac -p` on shipped Lua; EN JSON parses
+
+### Not proven in Project Zomboid
+
+No live SP or dedicated session has been run. Untested: first descent, chunk write, lighting, pathfinding, RoomDef, animal spawn, death mixin cancelling `die()`, hidden-hatch distance in the world, mid-save restart, two-party dedicated, Knox+RVs+ITR stack with this mod enabled.
+
+**Confidence:** Java authority (plan/validate/persist/catalog/reward/death policy) high. First live descent unproven. Overall in-game **~55%**. Do not call this 90% until a dedicated descent, a death-save, and a hidden hatch are watched in `server-console.txt`.
+
+### What the 1.0.0 WIP crawl actually does (code)
+
+- Default **64** logical floors, lazy plan, commit only on descent. Instance cells start **200,200**, stride 2, `z = -1`. Never infinite Z.
+- Hidden hatches across Knox Country (catalog only, no city rewrite). Risky hidden exits may teleport to another town.
+- Floor-clear vanilla-item rewards, once per player per floor per expedition. “Begin a new descent” refreshes claims/encounters, **never** geometry.
+- Non-danger dungeon death teleports to dungeon start. Danger floors (every 10th + collapse/arena) stay lethal. Mixin is authority-only (`!GameClient.client`).
+- Teleport is the supported transition (stairs, hatches, hidden exits, death-saves).
+- Server defaults lowered (3 active floors, 32 zeds, 32 ops/tick, 4 animals). Batched lighting recalc. Optional vegetation fail-soft. Occupancy 0 suspends the floor.
 
 ## Identity (do not rename)
 
@@ -41,6 +82,7 @@ Latest source commit at handoff: `0c15d09` — instance cells moved off Knox/RVs
 | Environment | `BOTH`, `transforming: true`, `required: true` |
 | Lua command module | `FadedDepths` |
 | Save file | `faded_depths.bin` (magic `FDEP`) |
+| Schema / generator | 2 / 2 (schema 1 files migrate forward) |
 
 ## What was inspected before implementation
 
@@ -51,6 +93,7 @@ Latest source commit at handoff: `0c15d09` — instance cells moved off Knox/RVs
   - `GameClient.client` / `GameServer.server` (not `bClient`/`bServer`).
   - `LuaManager.RunLuaInternal` is **private** static; Mixin still targets it; audits use `getDeclaredMethod`.
   - Basements: `Basements`, `BasementsV1`, `BasementDefinition`, `BasementPlacement`, `BasementSpawnLocation`, `NewMapBinaryFile`, `RoomDef`, `BuildingDef`, `IsoChunk.loadInMainThread`, `IsoMetaGrid.getCellOrCreate`, `VirtualZombieManager.addZombiesToMap`, `GameServer.sendTeleport`.
+  - Death: `IsoGameCharacter.die()`, `Kill(IsoGameCharacter)`, `setHealth`. Animals: `IsoAnimal` extends `IsoPlayer` — keep the animal budget tiny.
   - Vanilla Louisville Train Station annotation: world tile **12811, 2472**.
 - Donor (concepts only, licensed by Luis): Workshop `108600/3790727872` Ungodly Random Map Generator. Reused: deterministic RNG, BSP with edge walls, tick budgets, sprite proving idea, stable registry. **Do not copy** `URMG_Canvas` wholesale square-writing.
 
@@ -67,26 +110,30 @@ java-src/src/main/java/com/fadedmods/fadeddepths/
   plan/                       BSP, baker, FloorPlan, FloorGenerator
   modules/                    builtin + JSON override catalog
   validate/                   reachability / dimensions / exits
-  persist/                    faded_depths.bin atomic save
+  persist/                    faded_depths.bin atomic save (schema 2 + PlayerProgress)
   world/
     MapOccupancy.java         Knox/RVs/ITR cell bands + meta-grid
     InstanceAllocator.java    cells start at 200,200 stride 2, z=-1
-    NativeCommitter.java      IsoGridSquare writes on main thread
+    NativeCommitter.java      IsoGridSquare writes; batched recalc; optional tiles fail-soft
     RoomDefBinder.java        RoomDef/BuildingDef + indoor zeds
     ChunkHook.java            IsoChunk.loadInMainThread / Basements.onNewChunkLoaded
-    SquareBudgetQueue.java    ops-per-tick drain
+    SquareBudgetQueue.java    ops-per-tick drain (dedup per floor)
+    EcologyPopulator.java     IsoAnimal spawn, fail-soft, cap 4
+    PlayerLookup.java         SP/MP username lookup
     PzWorldProbe.java         live occupancy / native-in-place audit
   place/                      SAFE_INSTANCE, NATIVE_IN_PLACE, NEW_WORLD_NATIVE
-  dungeon/                    transitions, encounter director
+  dungeon/                    transitions, encounters, FloorCatalog, rewards, death-save, ecology
+  entrance/                   Knox Country hidden hatch catalog
   station/                    LouisvilleStationService
   lua/LuaBridge.java          Kahlua JavaFunction bind
   mixin/
     LuaLoadMixin              RunLuaInternal RETURN
     BasementsLifecycleMixin   before/afterLoadMetaGrid TAIL, onNewChunkLoaded TAIL
     IsoChunkMainThreadMixin   loadInMainThread RETURN
+    IsoGameCharacterDeathMixin die/Kill HEAD, cancellable, IsoPlayer only
 ```
 
-Lua under `42/media/lua/{client,server,shared}/FadedDepths/`. Translations: `Translate/EN/*.json` (UI, IGUI, ContextMenu, Sandbox, Tooltip). Sandbox: `42/media/sandbox-options.txt`.
+Lua under `42/media/lua/{client,server,shared}/FadedDepths/`. Translations: `Translate/EN/*.json`. Sandbox: `42/media/sandbox-options.txt`.
 
 Endless floors are **horizontal instance cells**, not infinite Z. Stairs/elevators are transition objects; the server teleports the party only after destination tiles are committed and the client digest matches.
 
@@ -115,7 +162,7 @@ Basement mixins inject at **TAIL** so vanilla/RV `.pzby` spawn still runs first.
 
 ## Placement modes
 
-- `SAFE_INSTANCE` — default, including existing saves. Attaches to configured entrance (default Louisville station 12811,2472). Generates station/dungeon in reserved cells. Never rewrites explored Louisville.
+- `SAFE_INSTANCE` — default, including existing saves. Attaches to configured entrance (default Louisville station 12811,2472) or a hidden catalog hatch. Generates station/dungeon in reserved cells. Never rewrites explored Louisville.
 - `NATIVE_IN_PLACE` — opt-in. Dry-run audit. Refuse if explored/loaded/occupied/claimed/unsafe. Never partial apply.
 - `NEW_WORLD_NATIVE` — new worlds only. Forced down to SAFE_INSTANCE on existing saves.
 
@@ -123,7 +170,7 @@ First boot on an existing save: persist registry, set `restartRequired`, tell th
 
 ## Persistence
 
-Atomic write: `faded_depths.bin.tmp` then rename. Schema 1, generator 1. Committed baked tiles are never regenerated because the generator version changed. See `docs/SAVE_SCHEMA.md`.
+Atomic write: `faded_depths.bin.tmp` then rename. Schema 2, generator 2. Schema 1 files migrate forward. Committed baked tiles are never regenerated because the generator version changed. See `docs/SAVE_SCHEMA.md`.
 
 ## Art
 
@@ -131,27 +178,11 @@ Poster, preview, and icon are Faded-branded (hooded skull, amethyst/graphite) us
 
 Do not regenerate titles with Imagine and ship garbled letters. Overlay exact strings.
 
-## Tests that have actually been run
-
-`cd java-src; .\gradlew.bat build installPlugin` — **passed**.
-
-- `depthsSelfTest` — 15 cases: RNG, two connected floors, station assemble, validator, atomic registry, no regen after commit, digest mismatch, two parties, unsafe native reject, unique instance cells at 200+, Knox/RVs/ITR occupancy, module JSON, mid-save SAFE_INSTANCE, restart-stable coords, packet budget.
-- `pzTargetAudit` — every PZ 42.20.4 surface the plugin compiles against.
-- `verifyNoBundledGameClasses` — no `zombie.*` / Mixin / FJL in the JAR.
-- `luac -p` on shipped Lua; EN JSON parses.
-
-**Not run in Project Zomboid:**
-
-- New SP world, existing SP save, fresh dedicated world, existing dedicated save.
-- Restart after floors exist, reconnect inside a dungeon, two live parties.
-- Live chunk write, lighting, pathfinding, RoomDef in the running engine.
-- Live Knox+RVs+ITR stack with Faded Depths enabled.
-
-Overall in-game confidence at handoff: **~35%**. Planner/registry: high. First live descent: unproven. Treat live `console.txt` / `server-console.txt` as the next source of truth.
-
 ## Release / installer status
 
-**Not published** to `FadedMods/faded-mod-installer-cloud`. Luis’s original gate: do not upload if mid-save, restart, or dedicated-server tests fail. Those live tests have not been run.
+**WIP tester drop only.** Staged at `E:\Faded Mod Staging\FadedDepths`. Discord copy: `docs/WIP_ANNOUNCEMENT.md` and `E:\Faded Mod Staging\FadedDepths\DISCORD-WIP-POST.txt`.
+
+**Not published** to `FadedMods/faded-mod-installer-cloud`. Do not upload if mid-save, restart, or dedicated-server tests fail. Those live tests have not been run.
 
 Canonical packager (not `Compress-Archive`):
 
@@ -162,6 +193,8 @@ github-app-repo\.venv\Scripts\python.exe scripts\package_local_mods.py `
   --output-dir <out> `
   --release-tag mod-assets-YYYY-MM-DD-faded-depths
 ```
+
+`--mods-root` must be a folder that contains **only** `FadedDepths/`. Do not point it at `E:\Faded Mod Staging` (that tree has every other Faded mod).
 
 Then `prepare_mod_zip` from the installer app. Manifest fields if/when publishing a **required** Java mod (CSR/Knox Reborn style):
 
@@ -174,9 +207,9 @@ Then `prepare_mod_zip` from the installer app. Manifest fields if/when publishin
 "javaPluginMode": "HYBRID"
 ```
 
-Surgical edit only of `github-mod-host-repo/manifest.json`. Do not disturb other entries. Do not bump `java_loader_*` blocks. Hive/FED/Water Expanded omit Java fields because they are optional; **this mod requires FJL**, so declare the full HYBRID block if published.
+Surgical edit only of `github-mod-host-repo/manifest.json`. Do not disturb other entries. Do not bump `java_loader_*` blocks.
 
-Last official packager ZIP (2026-08-31, before map-origin move): SHA `718847f081f485bb39812dbdc3441e30a926f32a9aedc3451c542a20bfe7be8f`. **Rebuild the ZIP after 0c15d09** before any upload — instance origin and occupancy code changed.
+Last official packager ZIP (2026-08-31, before map-origin move): SHA `718847f081f485bb39812dbdc3441e30a926f32a9aedc3451c542a20bfe7be8f`. **Rebuild the ZIP** from the 2026-09-01 staged tree before any upload.
 
 Playable sync (never `/MIR`):
 
@@ -193,25 +226,37 @@ Playable sync (never `/MIR`):
 - `PZ_GAME_JAR` default: `E:/SteamLibrary/steamapps/common/ProjectZomboid/projectzomboid.jar`
 - Mixin compileOnly: `net.fabricmc:sponge-mixin:0.17.3+mixin.0.8.7`
 
-## What the next agent should do first
+## Git (close-out)
 
-1. Enable `FadedJavaLoaderBridge` + `FadedDepths` on a throwaway dedicated server that already has Knox Reborn’s exact `Map=` line. Do **not** add FadedDepths to `Map=`.
-2. Boot, confirm FJL binds `faded.fadeddepths`, confirm `[FadedDepths] world init` and `Map= is not used`.
-3. After the required restart, walk to 12811,2472 (or sandbox entrance), **Enter Faded Depths**.
-4. Watch `console.txt` / `server-console.txt` for NativeCommitter / RoomDefBinder failures (missing sprites, ConnectNewSquare, RecalcAllWithNeighbours cost, teleport-before-commit).
-5. Confirm instance cells land at **200,200+**, not 96,96, and that Knox/RV/ITR cells are untouched.
-6. Only then consider installer publish per `docs/RELEASE.md`.
+Pushed `origin/master` HEAD: **`33a49fe`** — prior handoff docs.
+
+**Uncommitted on 2026-09-01** (must not be discarded): schema 2 crawl (hidden hatches, 64 floors, ecology, rewards, death-save, budgets), rebuilt JAR, Lua/sandbox/translations, this handoff. Untracked Java: `dungeon/{DeathService,EcologyPlanner,FloorCatalog,FloorTheme,RewardService}.java`, `entrance/`, `mixin/IsoGameCharacterDeathMixin.java`, `persist/PlayerProgress.java`, `world/{EcologyPopulator,PlayerLookup}.java`. Do **not** commit `.vscode/`.
+
+If closing the GitHub side tonight, commit that tree, then push `master`. Staging folder is outside the repo.
+
+## What the next session should do first
+
+1. Commit/push the 2026-09-01 WIP if that was not done at close-out.
+2. Enable `FadedJavaLoaderBridge` + `FadedDepths` on a throwaway dedicated server that already has Knox Reborn’s exact `Map=` line. Do **not** add FadedDepths to `Map=`.
+3. Boot, confirm FJL binds `faded.fadeddepths`, confirm `[FadedDepths] world init` and `Map= is not used`.
+4. After the required restart, walk to 12811,2472 (or a hidden hatch), **Enter Faded Depths**.
+5. Watch `console.txt` / `server-console.txt` / `FadedJavaLoader/logs/fjl-latest.log` for NativeCommitter / RoomDefBinder failures (missing sprites, ConnectNewSquare, RecalcAllWithNeighbours cost, teleport-before-commit).
+6. Confirm instance cells land at **200,200+**, not 96,96, and that Knox/RV/ITR cells are untouched.
+7. Die on a non-danger floor: dungeon start, not a corpse. Die on floor 10: real death.
+8. Clear a floor (vanilla item grant). Begin a new descent; rewards can be claimed again without the floor moving.
+9. Only then consider installer publish per `docs/RELEASE.md`.
 
 ## Known sharp edges
 
 - `Events.OnTick` drains the Java work queue every tick. Cheap when empty; lower `FadedDepths.OpsPerTick` if hitching during first commit.
-- Sprite names are vanilla families (grey interior / commercial). They are **not** engine-proven at boot like URMG. Bad sprites will fail at commit time.
+- Wall/floor sprites are vanilla families. They are **not** engine-proven at boot like URMG. Structural sprites still fail the commit; vegetation is fail-soft.
 - `NATIVE_IN_PLACE` under Knox Louisville is expected to fail-closed (explored/loaded city). That is correct.
 - Do not add `maps=` to `mod.info`. Do not invent a map folder to “fix” Map=.
-- Do not regenerate committed floors. Do not `robocopy /MIR` the local copy.
+- Do not regenerate committed floors. Do not `robocopy /MIR` the local copy or staging copy.
 - Preserve unrelated E:\Mod Projects work.
+- `IsoAnimal` extends `IsoPlayer`. Keep `FadedDepths.AnimalBudget` low on dedicated servers.
 
-## Git history (this session)
+## Git history
 
 | Commit | What |
 | --- | --- |
@@ -219,6 +264,8 @@ Playable sync (never `/MIR`):
 | `faa540d` | Installer packager ZIP rules; keep `.gitignore` out of playable copy |
 | `ac3ae1d` | Faded-branded poster/icon/preview with exact **FADED DEPTHS** titles |
 | `0c15d09` | Instance origin 200,200 + MapOccupancy for Knox/RVs/ITR; no Map= |
+| `33a49fe` | Document Faded Depths for the next agent (pre-crawl handoff) |
+| *(uncommitted 2026-09-01)* | Hidden hatches, 64-floor crawl, ecology, rewards, death-save, schema 2, WIP staging |
 
 ## Contacts in the tree
 
@@ -231,3 +278,4 @@ Playable sync (never `/MIR`):
 - `docs/MODULE_AUTHORING.md` — JSON modules
 - `docs/RELEASE.md` — packager and catalog
 - `docs/TROUBLESHOOTING.md` — fail-closed messages
+- `docs/WIP_ANNOUNCEMENT.md` — Discord tester post

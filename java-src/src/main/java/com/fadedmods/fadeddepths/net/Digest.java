@@ -11,7 +11,8 @@ public final class Digest {
             return "";
         }
         String plan = record.planDigest == null ? "" : record.planDigest;
-        return FadedDepths.sha256Hex(FadedDepths.PLUGIN_ID + "|" + FadedDepths.GENERATOR_VERSION
+        int generator = record.generatorVersion == 0 ? FadedDepths.GENERATOR_VERSION : record.generatorVersion;
+        return FadedDepths.sha256Hex(FadedDepths.PLUGIN_ID + "|" + generator
                 + "|" + record.floorId + "|" + record.seed + "|" + record.moduleSetDigest + "|" + plan);
     }
 

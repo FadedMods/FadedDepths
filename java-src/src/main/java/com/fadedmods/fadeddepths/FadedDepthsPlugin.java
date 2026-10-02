@@ -68,6 +68,7 @@ public final class FadedDepthsPlugin implements FJLPlugin {
     }
 
     private synchronized void shutdown() {
+        com.fadedmods.fadeddepths.world.NativeUnderground.clear();
         luaBound = false;
         if (runtime != null) {
             runtime.shutdown();

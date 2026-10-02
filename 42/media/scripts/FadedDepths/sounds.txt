@@ -1,0 +1,16 @@
+module FadedDepths
+{
+    sound FadedDepthsLadder { category = Ambient, clip { file = media/sound/FadedDepths/Ladder.wav, } }
+    sound FadedDepthsLid { category = Ambient, clip { file = media/sound/FadedDepths/Lid.wav, } }
+    sound FadedDepthsDrip { category = Ambient, clip { file = media/sound/FadedDepths/Drip.wav, } }
+    sound FadedDepthsSewerAmbience
+    {
+        category = Ambient, loop = true, is3D = false,
+        clip { file = media/sound/FadedDepths/SewerAmbience.ogg, volume = 0.25, }
+    }
+    sound FadedDepthsTunnelDrip
+    {
+        category = Ambient, loop = true, is3D = false,
+        clip { file = media/sound/FadedDepths/TunnelDrip.ogg, volume = 0.20, }
+    }
+}

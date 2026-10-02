@@ -1,0 +1,993 @@
+{
+  "license": "Full code and asset rights granted by Luis in this session.",
+  "entrances": 1407,
+  "sources": [
+    {
+      "donor": "3810188405",
+      "path": "lua/shared/SEW/SEW_Index.lua",
+      "sha256": "37426d7e4f6ae72ee91e9f98ec389a53b8c356177c78427c559a9b820c5ba066"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/10_48.txt",
+      "sha256": "af0da8d4fa6637afadefed26a2f73ff3ce12e4ff9f2083fcf230c63a268094be"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/11_35.txt",
+      "sha256": "94cd31345591465879af051407a74f406065df25a933d6ba49c93b978051e510"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/11_36.txt",
+      "sha256": "95028bb4d46c37c2a7b68faad8e7211b3727189aed3a9442e66efa3dfb6c5aee"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/11_37.txt",
+      "sha256": "a09a0295b7ba387b0860e63bf2a46a141f88f9587f10cb8d6a963a65655c3c18"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/12_36.txt",
+      "sha256": "52bb0a1d9879d1320f2d1203546889b852da6ec6eba66b1d197367417f171d8e"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/12_37.txt",
+      "sha256": "4c76c001a9779d947554147fe6a6b6d20b456dc064af661caed043858087d8c1"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/13_18.txt",
+      "sha256": "37b3d8abf06e1eabe367eead88d10c4b1c9757c82d58c356e1814e55280d7573"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/13_19.txt",
+      "sha256": "9c39c8634da286aac64cf6ac53ba7409f6f359dca18e8aeb749243669e19e772"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/14_18.txt",
+      "sha256": "fdc904abf265b364accd9f67d71d24009c32c0cd4333bf25a921282c308810ae"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/14_19.txt",
+      "sha256": "4b48c0860777cdc52a523c30392af9921a98bb4b063b7da74aa50c19f8653094"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/17_19.txt",
+      "sha256": "0a47e3d0815bcbb5a3ca6ffd93736eb1062fe3cb2d2e857999434f1130bf2b17"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/17_20.txt",
+      "sha256": "f903b728677f70ba285d53fbdcd899e51b9bdbb0e461be80818793e38538129c"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/18_19.txt",
+      "sha256": "ce674b00b484500fd02602fc24d4dd65f0d461eed2e7b78edf3c89a80d433b8f"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/18_20.txt",
+      "sha256": "16b1d47da81bbb0841fa550edfe579df50bcdcf6ebc014ae50346429ef5b5f63"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/19_17.txt",
+      "sha256": "d3aa64bd82a35652740df39b2e1c781dbfa7c83bd4345246412cab2657a86508"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/19_18.txt",
+      "sha256": "9cde2be8261d5e94c39ddd6117d6db587e79938244f8b6d43931d1342c3653bc"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/1_31.txt",
+      "sha256": "05d11f7455d6acb7c2a7445acc750ab92a35a7571b6d8308e365c1b291ad1669"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/1_32.txt",
+      "sha256": "65eaff4bb19967f5764f48018ef58ea9f10edc879b0d68781a4a39d2102f2b49"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/20_17.txt",
+      "sha256": "49f4ae89d9d20f8f2050711c9bceb9d2d4b494223b1b1cb98e0d5b56d3b9d57a"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/20_18.txt",
+      "sha256": "4d79279482cafbd7fe9dc2418bb634d536395db8431c585f9972ee74463210ad"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/21_17.txt",
+      "sha256": "92339254c8ad84ce4e9f7b7a92ad1d4318b210938e90ef761078c64a98444f65"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/21_18.txt",
+      "sha256": "c48d348d04fc59632546ecae6e2671e8ca57a292ad8cfb4be4b2b3da66ed3203"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/22_17.txt",
+      "sha256": "50fdac19b1bbb0d7ba9340c1854928a2552faee5b7c170a20cbb929af227fe6a"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/22_18.txt",
+      "sha256": "d8629a40c3eb84dfb80e2fe3442f32eacb88625d94606f38b20e309a49ba030c"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/23_18.txt",
+      "sha256": "f5e5bd7341c3c1e31e476dc6d897d1546c47bf98e4c3ba485e06ed53eba35db9"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/23_27.txt",
+      "sha256": "9a721c2c85769cea975ffacdb0fb786610aae8365cd610625587dee3054f1738"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/23_28.txt",
+      "sha256": "c1f487ad4f7e41430fc8a1de1e418cb065cd49897bd9f6d09c955711bbd457bb"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/24_19.txt",
+      "sha256": "195bd80ba7ef3fd3cad29764a87f95e8f2d1bd1a0280d09146b49425b788fd24"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/24_20.txt",
+      "sha256": "69abc06c0cd6c00a27f2ac74f774594a41f5220539459c667433ba5a9cabe4dd"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/24_27.txt",
+      "sha256": "e09ba4ca7b29aaa0b6379155b68b3ce6c636f2dddc58de3314815c65f7fdbf21"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/24_28.txt",
+      "sha256": "9cdc6ea4afb354d1419cdd75bd94b5f89fc915195fcd9e1395423310be9f624b"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/25_19.txt",
+      "sha256": "f71158b63512044625c3aec8d54b2eac98187fedaecfe6d3b2f5e133668e5d9d"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/25_20.txt",
+      "sha256": "4f4c9b76a09be78c0d47899faaef907dfeb779e7f8ecd46bcfa5066dc11e125d"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/25_39.txt",
+      "sha256": "f1cfe65f319f863bdd8186831099ae990631d90f5eebc589599dedc16b5bac2f"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/26_37.txt",
+      "sha256": "577c77f250602135d5b70041d44c9fa0cefcf565a950b74094335c87981617dd"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/26_38.txt",
+      "sha256": "db11e8c55e472fe991bd7373c4f09b3070f5857c1687875a1ee23b5e1829e50c"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/26_39.txt",
+      "sha256": "afa2f27d580f2ec948b2a538a730a3ac05d1d7bbca9ca8b65136698c4341eaee"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/27_37.txt",
+      "sha256": "fd2bb7a77fdc6083d74b3298a69a923879ab6469e297e39f78370cce05e31f37"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/27_38.txt",
+      "sha256": "03d9c4ceb5cf622fc162f076124cbb7144c12faa3aae6d69289d1d8bffc71119"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/27_39.txt",
+      "sha256": "2579ee6febb522bcfd7e5bf0eca47f35bfdad9ebcb9be8fa2f494cbce8b7ba4c"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/2_31.txt",
+      "sha256": "424b1b18e63052c14db4d557ec922c098b674f521970eb8aea6a9d5280714a4a"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/2_32.txt",
+      "sha256": "40738c2af08652cb280941f5b857c3c6442e67acef40465777c4bb5d30232648"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/32_42.txt",
+      "sha256": "14a3ed3bf98bd771a3a512b5452e06f262fb967fe7ddcbc0d9c38848c5f9641d"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/32_43.txt",
+      "sha256": "498be36e2ad67de8a6dc0f71b3897829851bf5b82209ccb2217bec28607368ca"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/33_42.txt",
+      "sha256": "7ffa9f7a8564a5503758845b2292aa1d54ca69bca1775d21f7f2027a546c9ae1"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/33_43.txt",
+      "sha256": "6db2aa3bd2bf33f2598d51745bdec40b297fc5a831588f3763ac4c3f7ff3533e"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/34_41.txt",
+      "sha256": "a31e9f67238fd18cf5b0e201b45b219027b72164a68828bc9f75d9753fb06fb4"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/34_42.txt",
+      "sha256": "75d1cc8dc61bd5701731915256b78d168e695879fae1ad3e2db6d71ff09b58d0"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/35_30.txt",
+      "sha256": "a10f7bfc54fdad5a79cb65652f166278ccbec2a6eedefb73928628cb43227ffd"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/35_31.txt",
+      "sha256": "56c385cef3b8c07047efddfafa82d4b40c781523982a57b2448efa68a02a6602"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/35_32.txt",
+      "sha256": "e1bf000656227c41eb0fb7b304ab405631589a9cc9cda66f31b433572dd259d8"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/35_33.txt",
+      "sha256": "bf5f0272954f996e64c9e3dc59efbe0a9822c10ac25973e1e49388a24b627406"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/35_34.txt",
+      "sha256": "0938eab0fe5c378eaadd48667ff822f871e22f3e73039824bd03195e50ec4d12"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/35_35.txt",
+      "sha256": "6a905f746f5e63bdd33aeb7fc1166a1bb3435f6b202befb5996e231c35c10671"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/36_31.txt",
+      "sha256": "b776d6f290421f92a9d78764a3a47d6950ea4401bc1af8388bb8fc6342ff9e07"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/36_32.txt",
+      "sha256": "0c42f8732cedd9b750ee74d88a1ee14bd424093e24939de3b446e830ebc28c18"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/36_33.txt",
+      "sha256": "c4aca3983aacec6fb74e96a8f7748e7fdcb846955ead16d51c9aec0d97a687bd"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/36_34.txt",
+      "sha256": "8f7ea4d44dfaf5132223360f7f2029e269010b870337ced3d8375f3df6204579"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/37_21.txt",
+      "sha256": "ab77c50c4687a902162b2b6d01f0a02c25cfd27013bf546de4e75495e50e9143"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/37_22.txt",
+      "sha256": "85adde2097d2035b0641211f974418c0c980b4d19f140869c6319c52ce633b68"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/37_23.txt",
+      "sha256": "deb622f8ac52a581ac76210fde128ea9eada38fb4126c5d78b0eba60a52dfad5"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/38_22.txt",
+      "sha256": "80e9cfa6da8599bf03587475d43bddd8f8adb470f18acbcfbcff41e4c6863ba6"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/38_23.txt",
+      "sha256": "af907aa99dc2ed774e399bdec31d202b4ac865f11b5900fb1314f1a49c86e9d1"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/38_29.txt",
+      "sha256": "273dad06aba2bdfb21566d54b5ec391952e03ddea284fe5019e4a0d6a56d6800"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/39_21.txt",
+      "sha256": "2f8c529e9e4cab2478347156cd19f761224572b572dbd3b98a926261ffa97b70"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/39_22.txt",
+      "sha256": "8b55bf82b56b3366beb40aadf944a5c07fdc1cdacc6e5a26cb9f39c7ff362cdc"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/39_23.txt",
+      "sha256": "210f37926daed666796fe4c4a4eea7181fb4dfc1fdb6d5ab35a0dcefae876c6f"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/39_29.txt",
+      "sha256": "04ad8487a56adda935cfa227bb5e3d62fd867c730fa7e778b054c94887c2527a"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/40_10.txt",
+      "sha256": "2324901201fe4abb5ab1b2a961f86afff5604cb63b345394e8b9becdf5f604f4"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/40_11.txt",
+      "sha256": "922e322815ae3a016ab4d510ec135cdebb0fb604f7526ee6b4c9325ffbbd8d12"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/40_12.txt",
+      "sha256": "5cd95264bf8b46d52dab03d736729748f4a56dac482c09f10d12297785fcb069"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/40_22.txt",
+      "sha256": "321aae0c472f51c1d390b8de714444ff43be2af5d33f29d5fffc9d320cee0ac4"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/40_23.txt",
+      "sha256": "9c7ed55d5bae0dbccba8b7b0c646173506c0be7505405899ea7c309ff476219a"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/40_4.txt",
+      "sha256": "705a98c6e1a82691a6c03179685b4687e27e1f320450bac6583c9e2cf3f7b957"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/40_5.txt",
+      "sha256": "f6d7aadc1c33109504424185301088077a303b7dbf38b3b53185c64fa08596b2"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/40_6.txt",
+      "sha256": "6569b3112039c8aac84da877272509858cd9cbd5e97ef87c1f26d7e93680cb11"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/40_7.txt",
+      "sha256": "fa6a488fad2f99b815a9c7e4e90a910aaeb3cfb280a2c976491b7f6503999cab"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/40_8.txt",
+      "sha256": "9dd12fca8b54ec8ac5e5bbbe1cd5eb4a19d7b1862a522cbbf9b08a601bd5d047"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/40_9.txt",
+      "sha256": "1f261ee046d2bf733ba9435d15504f3dac3f4250a2618247a2257df5cbc39bc5"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/41_10.txt",
+      "sha256": "26566fba59f7bfea3d6d81128151ce748cf37a5440e8bc970ec4a1a61f137480"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/41_11.txt",
+      "sha256": "88e4164e55e0a1fed58d4d7a8d94fc6abafb1f50657657790ef38b844f911146"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/41_12.txt",
+      "sha256": "4832d4cdb1773d85552ed0fba1b312aa1d89c3ce712985c2c9f00751ea744ba1"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/41_13.txt",
+      "sha256": "260b105180b43ec7f047ccaffc341d31a0923d52fa3c83806b7c4b0927aff461"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/41_3.txt",
+      "sha256": "7df6152a83b5c34feae31bb6b01d06d051d71ec8e563809d46ce2917c9e66e11"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/41_4.txt",
+      "sha256": "60f559f0f90c0668e3635fbe2a159771dc5fc67aa19be4c174a68c836139524b"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/41_5.txt",
+      "sha256": "72f6f523032268113c5f0797d54c6def3efd1380ae3d698ae199961327bb15a7"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/41_6.txt",
+      "sha256": "c9248176df525e23bd11c901d37696ee8ae903432a61fa9155fe2939fb256519"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/41_7.txt",
+      "sha256": "fb4be84be9ff42b3ba822634136564414e42d949abe508f57065aa928a7d509b"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/41_8.txt",
+      "sha256": "4d24e510dabce84a628bd879634979b8a765bc08a4b7ce3922befe392aa94706"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/41_9.txt",
+      "sha256": "65e1192da0b235c8fd30ed53c67755d280da85c2326d5d522c877f9f56b4b96e"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/42_10.txt",
+      "sha256": "a6776901b7f6f6e9f3c0c5b6d3a9e18829d08edb406c7c4b5872ed0aafae6f51"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/42_11.txt",
+      "sha256": "f3ea33203bfa5be95240e1daf9120e991093424b51047d4f0c9d6c7d08a7b6f6"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/42_12.txt",
+      "sha256": "5e80967fa3b86cb927147b9933322fafcd1461a618384badf41378f2e845372a"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/42_13.txt",
+      "sha256": "b30d56f45c823973e37d0184576b5876bd459388a1b87f7e51fb16b0500637d6"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/42_3.txt",
+      "sha256": "0a192826ccdfbe3863d22d8be6c41089e4dd1fa192fdf50af305284cad03a66f"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/42_4.txt",
+      "sha256": "6fec1710320bd66cfe8d60065bd527540d7ce044ddaa9a393ccacd599b133262"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/42_5.txt",
+      "sha256": "7e3b0a773ca64826fdd882ee6d526393cba6b3a6704ab9e855ad3f47786ba49e"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/42_6.txt",
+      "sha256": "10f940258d40e2fb825754e70d2dcca8f7a94d99fb39c0fb6ae0785bab5931eb"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/42_7.txt",
+      "sha256": "37baf4a0b002f78ae5f906c8f4bdd5effc010d725940125f7bf3f1b121776046"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/42_8.txt",
+      "sha256": "a997a4447843c18572d71f802ab7de92edec95c1355a521604a18e2b7f07f6d1"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/42_9.txt",
+      "sha256": "4dc2bf176d6fcd1566915034348c9ce3cb531ca967ad0ade7c8b570de7807173"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/43_10.txt",
+      "sha256": "797365443fad8331c1d6dc00c4d6c8c6536e3b38cc9832f9cf64ca6e2350cbd4"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/43_11.txt",
+      "sha256": "d254bd5cfca5353520695d30496666025efb78cb489faa3e017e8fdd7ede6d82"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/43_12.txt",
+      "sha256": "22256451e91d203af6afefadf21ec48753c0c7d5f40fb61f34a0e193767e6d4b"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/43_4.txt",
+      "sha256": "89df29b95bd45b3547d37291eed165dc2e6644292e26d409762974d6409c7cdd"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/43_5.txt",
+      "sha256": "b8559f5384933a4d8d5da1c9f3d460358da8df2201a3eb59b03f958f39bfa49b"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/43_6.txt",
+      "sha256": "3ef1dc4405b647ae7b23e97192e8c381120e75b59e9ee93b917ad1e17a7ad50a"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/43_7.txt",
+      "sha256": "cd9a5f363c3e228e997ef654b29c94e2508b5744eb92c734b05d3bf9ff9f78de"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/43_8.txt",
+      "sha256": "90131192ac8eed3586203c26cb6add43ced5aa663c65339c6ec1b27d0e3646f9"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/43_9.txt",
+      "sha256": "e6df4b6d879af7a0d0de97a30f746ca7e0797dd092c1e13486e2b42e397770d5"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/44_10.txt",
+      "sha256": "bcd22f33ed5c90f9fe1398be7ad2512306ed8c87b2e70453a25c8524d76c123e"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/44_11.txt",
+      "sha256": "6bf12d54ab8476ce9f5c9e8b36f2aefd95477c5e1ee23633c88f013a468412be"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/44_12.txt",
+      "sha256": "2a096dd8d4e5d56e3a5f0f15e7825faba22bb145e4ed5756580f22bc8cf6a0a5"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/44_13.txt",
+      "sha256": "53b693aa6fddd8b7486e8fd8ea021c4cdf3b3d244c56017583369f0d637bc9d5"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/44_14.txt",
+      "sha256": "ef2705249ab2af00deaa471dcadacf9cd40c2a0f6215ff506c39e61badaed8a0"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/44_4.txt",
+      "sha256": "c821551b3da5cb0b8399b87c5474b57b06086e72a7b6bd65fdb74ba6bfcb4827"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/44_5.txt",
+      "sha256": "9836ce780a43fac87a1028d501dcfccbab5fff81ae19bb71d37e5c5a243530ed"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/44_6.txt",
+      "sha256": "c824f89ca2c7dd0d764fe9758823febd6965dd5b1fa8aad93fcd43c95874d022"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/44_7.txt",
+      "sha256": "08c445582b1dbc710e10272d79341f193f0d1d2d460da48397457b4ec6a19002"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/44_8.txt",
+      "sha256": "4e5202ca9056b2abd680a6220ca637437810410bde54cac7c7e8909e66194ccc"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/44_9.txt",
+      "sha256": "2ddf8f361d6378acb1a36ad6b53c11b3db7d5627e86533702c88d75bcd99a1e2"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/45_10.txt",
+      "sha256": "4214d0b6ac89ffafc3a3ce09efdc4781361b67ce56982169561abfab5fb05aef"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/45_11.txt",
+      "sha256": "21ace33c586dedf1f8c9eb221383238db7cc9e3daf6b15c2fc15ed51293a0603"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/45_12.txt",
+      "sha256": "9460b989da348d4b08edc16a43aa8a6c2627a3b998834645bea220397feeb7f2"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/45_13.txt",
+      "sha256": "e3a4e7279070ae754c1b7215f7b5894a77ed48b925ee2c2ff0354d3f7ed61c27"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/45_4.txt",
+      "sha256": "c7cf062811c6d145e32d70be31c23c6909399481fe94b4b28028990cbd34c212"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/45_5.txt",
+      "sha256": "cfb4b40505c0c496bae630cc627e55bd7b098ffaf9f04e6dd6717ca83e80cd51"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/45_6.txt",
+      "sha256": "9112c4dfbdbe4584089cb379c8192cdabb48fe95653c1da5d1da8cdcb0e77ce7"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/45_7.txt",
+      "sha256": "7059ad18d2bd038de0a5e5d7914e89c77fe35751842ec322a1488351dbf19663"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/45_8.txt",
+      "sha256": "deb23eb10862f0359bca542798bfca7de1029e0085aeda9b73111592531269cd"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/45_9.txt",
+      "sha256": "ac1ca209af2332c078bfb5068025860ad12edd2722a2c4a927fd81c95437d4ba"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/46_10.txt",
+      "sha256": "298d58262cb659ff08d3cdc9de3d88c72bb39a815c719adf0b3f66c28738f8a9"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/46_11.txt",
+      "sha256": "beb6446a8667f86ff98bf8a5c5774508f5e2efcda6faa4671cd0e6a4a44f7674"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/46_12.txt",
+      "sha256": "3f56ba96150b0fb805b80ba4bb99608bafc478da4dfd7a2d3889e42b8021eb57"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/46_13.txt",
+      "sha256": "c70fd1f956d1ba038e4d29dbb16b88f795a8b5a15092b12cb199883c9a3a15fb"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/46_6.txt",
+      "sha256": "9e66fee58534b2766fbe1c166ec76a47a4e8986c2523de5820be83831e3815d3"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/46_7.txt",
+      "sha256": "896a0306e4d6d8a98b8fd4288eb1f48b5d3915a4accc21d70f7d479bfcc11c9c"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/46_8.txt",
+      "sha256": "544caa3a281d66c417daadaf66172fe829ae09bbaa2952503f6a736592a71c34"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/46_9.txt",
+      "sha256": "8027da63df4625cd9b416b0b9c50178d2c7f7c92fa2003570918370717ba48ac"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/47_10.txt",
+      "sha256": "bd0dc2656d216499da7d25be7063a639addd5c705f06849c04bd057391e9876e"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/47_11.txt",
+      "sha256": "17e8687ebd86cba9368dfd3fa9b613ff6651c16c5b26afa005f9725561ee66be"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/47_12.txt",
+      "sha256": "901c269225842b4ccff3f45d69318526019ade7b2822a814e3b79f67030efffc"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/47_7.txt",
+      "sha256": "c07f2c6decb3b246d397a1db9e85313dd60be8b7bb03b271b2ec53a65cb15be7"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/47_8.txt",
+      "sha256": "b81b55a32d380870b93c00ffac12ed8362c1481470725cc739f81ec2679f117c"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/47_9.txt",
+      "sha256": "c1b3473afc1dec380002dd9b725e9ee27b7b11e8fa5a073ff35274500ffd08ba"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/48_10.txt",
+      "sha256": "537af17685c78d5b8412135eee6a647f4b6dc2ba7f7e04e4b268b568ab5a344f"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/48_11.txt",
+      "sha256": "caaa181bb8a0354ddb9c89d81af89b0d5dfb383e422e2d2c4f9bf37c06d29fb6"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/48_12.txt",
+      "sha256": "2829d5bf5b1e1a4f111c422bf2365de63e97c24a17635a6f460e8e2012cfb6ff"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/48_9.txt",
+      "sha256": "2bb906cbbdda7c29f24bafb391fee60c9f400054fa21aa4e6716ea5100724cfd"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/49_11.txt",
+      "sha256": "d830fc7cfb1b3ca2f5eb74197d31ea31c875e64839f8388c7bc06c0489262fa1"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/49_12.txt",
+      "sha256": "ba999e594c5bf00c73f79d782cf943cd802a0d49707d774f191857a219934f3b"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/4_19.txt",
+      "sha256": "23d4816d7a2df095750fd92c08197c2bc74beeb29df53d0043b907086f55d876"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/4_20.txt",
+      "sha256": "f8b00f92dfe7cb8dcc67349dd0bd87ccfa388a16e1b0f47b722293d946dc2403"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/4_21.txt",
+      "sha256": "4e186f0219ebf4154fee87825da691ae4a38ee84397debc465231d540ebbcc3b"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/50_11.txt",
+      "sha256": "d1ae484d54888714b75ee19c6ba0ec2ab0eddead9d6c622532c7888687c089eb"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/50_12.txt",
+      "sha256": "a0d4744f9e9af2e655723e5e6619cc34016ad0c0e3698df029c49a89e623e803"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/51_11.txt",
+      "sha256": "18323422f1c7b92df4282490bb35038e26d540d51fce331a1b88cce72c354308"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/51_12.txt",
+      "sha256": "7d204a15654298a4fcb2daf652e21f345282a31e73cd68fff494235ec69098ea"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/5_18.txt",
+      "sha256": "9180f6dfe48c787f7b5098988afce4ac4a5262de18f0bb469f2cc9b50fb6bd28"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/5_19.txt",
+      "sha256": "15b9e9fdfbee118bc7f837f3a86f69dc5ec9eb61659bf25a8a72a5df96f7544a"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/5_20.txt",
+      "sha256": "7971a8cee2b51a177c81a7dab8a8e67536d10272fb67a4d315d0e051454da07a"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/5_21.txt",
+      "sha256": "21a693466b8cf402e0ccb03fbf7dae3870eed2c41e5450ea9be4bc4eb20fe6b7"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/6_19.txt",
+      "sha256": "394d7a18447073b9ec4ceb45480302404ac7d6102f33442bdf3c74884ba70198"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/6_20.txt",
+      "sha256": "58e7671e07616865c527bb35d0156bb59619611bb64b8246c8fe426f59eb7553"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/6_21.txt",
+      "sha256": "8c40a2b593100a010a713592fe2f2d37e7ab219be71e874e57bada894ce0eaad"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/7_19.txt",
+      "sha256": "2d9f40d2c8b906fc0c37cb66b340d14c65daae39c88764312cd5aad6942c5583"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/7_20.txt",
+      "sha256": "02e2f6821fc219da217f57abe14838b6c61f621031297f772912e782b1fcfddf"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/7_21.txt",
+      "sha256": "3160a3d03f8316eebebd4ff9c2c0405b1927046d862ef6786d4163219bf06f9c"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/7_45.txt",
+      "sha256": "12f5470c5656156dd387e40e0ba6ce02a7601ada2e750c8685e9479591e9d5f2"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/7_46.txt",
+      "sha256": "1f6eb11fbb92918691487983114c03b23d8ff4814d484f832e6d7cbc25852189"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/7_47.txt",
+      "sha256": "2dc61d65a5b60602b69dfba5f6bca2eebfeea68d4620dcf6a70caa1c79cd16a4"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/7_48.txt",
+      "sha256": "cb53f534130b389641337ef360ea6830834562bf38ae5a7b2fa7bd4e6912cf63"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/8_19.txt",
+      "sha256": "18f4ef22584bea12ff42695f6b054b03a4c590a71ffe7c256c098137af99fd30"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/8_20.txt",
+      "sha256": "6e7ede141577fd3b8e03c343b1c1284836dedc82582453b63d0196e82dd791b5"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/8_21.txt",
+      "sha256": "d4f5e02ddd699d1164f6261b23f9fce027646506650f7931a40ef750b9ab1e54"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/8_45.txt",
+      "sha256": "760e169d23f7bf148a3919d087817f186979d7c34e83538d44c49285ae116e42"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/8_46.txt",
+      "sha256": "d415efbaa728f3bac7292ccb0a0eaf012be66bbdd3fc76bb42ac7e04f1ab17be"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/8_47.txt",
+      "sha256": "18bd49a7e9d6027a60dffaa84fb7b1ecc956839f88855a9b61007bd0313fe956"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/8_48.txt",
+      "sha256": "e958aaa795092b859621fef73e6a3e0395190f726e216d94b3b86153ad6b7e08"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/9_20.txt",
+      "sha256": "40fcf711ae69a7c78c3c923399670edc9c58ba87e18c69f213a1d15e8f8124dc"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/9_21.txt",
+      "sha256": "f75a75ed2cb010f4eb679e703b5212e8c601088016d9788bee4a7de3ecb95a2c"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/9_46.txt",
+      "sha256": "bf05adef61de50a004fbb2eea48a9f52eea1ee99c7f5df1d67d85a8dcfdc59ac"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/9_47.txt",
+      "sha256": "13e951c62e51a804df23f1d78955c10014edd5df0ba2bc7b7e8d368e439a2b60"
+    },
+    {
+      "donor": "3810990637",
+      "path": "reseau/9_48.txt",
+      "sha256": "b02395c25e6bfc5aebc6a6cb678ade3aa84016e0864fcfb47403165dc0360abc"
+    },
+    {
+      "donor": "3811471690",
+      "path": "lua/shared/HydeCoUnderGround_WellData.lua",
+      "sha256": "c9d19ff33bae66a0d93dbd9ea700f037c15dec07c67f015c4d07c28a9de215ee"
+    },
+    {
+      "donor": "3810188405",
+      "path": "lua/server/SEW/SEW_Gas.lua",
+      "sha256": "0f7179c3fe9913e13d2dc07b71adcc47b881790e2d786a413c5bdf023884c3c9"
+    },
+    {
+      "donor": "3810990637",
+      "path": "lua/client/TrueSewers.lua",
+      "sha256": "cb13f827f8423690143cdb52b0863266f019f1c60620772a7aa6eb256435d12b"
+    },
+    {
+      "donor": "3811471690",
+      "path": "lua/shared/HydeCoUnderGround_Air.lua",
+      "sha256": "bf4bfe4cad91ef2325d32fae679bcfc264e9442d576165c59d9c3457462d81d3"
+    },
+    {
+      "donor": "3811471690",
+      "path": "lua/shared/HydeCoUnderGround_Ores.lua",
+      "sha256": "bb6c60c59e87a6f08243cbf3710488c6c8c1029448e726b1ec02ad6a8aa17626"
+    }
+  ],
+  "assets": [
+    {
+      "donor": "3810188405",
+      "source": "sound/SEW_Ladder.wav",
+      "destination": "42/media/sound/FadedDepths/Ladder.wav",
+      "sha256": "3060c6d0be7255c4d17091e5d7f3e3d3a9a33786af327af9daf5190438504ee5"
+    },
+    {
+      "donor": "3810188405",
+      "source": "sound/SEW_Lid.wav",
+      "destination": "42/media/sound/FadedDepths/Lid.wav",
+      "sha256": "2de20aee547dfc7c1291e7e161eef27746384ae75015531344cca34d04aa3fa9"
+    },
+    {
+      "donor": "3810188405",
+      "source": "sound/SEW_Drip.wav",
+      "destination": "42/media/sound/FadedDepths/Drip.wav",
+      "sha256": "56437ceec48d212ef7cbe24b81d1f32ff0b70e6052ef20f59e11b21b28116062"
+    },
+    {
+      "donor": "3810990637",
+      "source": "sound/tsew/ambiance.ogg",
+      "destination": "42/media/sound/FadedDepths/SewerAmbience.ogg",
+      "sha256": "a327d649b9db034a6b4e89957e072901a67edbfbd95943d5b1f386be88f5777b"
+    },
+    {
+      "donor": "3810990637",
+      "source": "sound/tsew/goutte_egout.ogg",
+      "destination": "42/media/sound/FadedDepths/TunnelDrip.ogg",
+      "sha256": "f071fdfc9d8296bbf811648061fdd853681a33f551f57a8cc67fbfc4a5e6a5c6"
+    }
+  ],
+  "contributions": {
+    "3810188405": "Street manholes, shelters and discovery, ladder/lid/drip audio",
+    "3810990637": "Surveyed outfalls, canal/catwalk sectors, pump/power controls, tunnel audio",
+    "3811471690": "Surveyed dry wells, mineral deposits, cave ecology and ventilation/air model"
+  }
+}

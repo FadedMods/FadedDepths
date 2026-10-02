@@ -16,6 +16,14 @@ public final class TransitionSession {
     public String error = "";
     public boolean destinationValidated;
     public boolean destinationCommitted;
+    public boolean surface;
+    public int destX;
+    public int destY;
+    public int destZ;
+    public String completedFloorId = "";
+    public String title = "";
+    public boolean danger;
+    public String entranceId = "";
 
     public boolean allReady() {
         return !members.isEmpty() && ready.containsAll(members);

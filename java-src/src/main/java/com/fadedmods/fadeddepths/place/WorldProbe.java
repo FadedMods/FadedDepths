@@ -56,7 +56,7 @@ public interface WorldProbe {
         if (claimed(x, y, z, w, h)) {
             report.reject("destination is claimed");
         }
-        if (mapConflict(Math.floorDiv(x, 300), Math.floorDiv(y, 300))) {
+        if (mapConflict(Math.floorDiv(x, com.fadedmods.fadeddepths.FadedDepths.CELL_SIZE_TILES), Math.floorDiv(y, com.fadedmods.fadeddepths.FadedDepths.CELL_SIZE_TILES))) {
             report.reject("destination conflicts with another map");
         }
         if (unsafeWorldState(x, y, z, w, h)) {

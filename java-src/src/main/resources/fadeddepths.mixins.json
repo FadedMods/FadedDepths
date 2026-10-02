@@ -7,7 +7,9 @@
   "mixins": [
     "LuaLoadMixin",
     "BasementsLifecycleMixin",
-    "IsoChunkMainThreadMixin"
+    "IsoChunkMainThreadMixin",
+    "IsoChunkMapTransitionMixin",
+    "IsoGameCharacterDeathMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -7,8 +7,9 @@ import java.lang.reflect.Modifier;
 /** Read-only 42.20.4 surface audit for every PZ API Faded Depths compiles against. */
 public final class PzTargetAudit {
     public static void main(String[] args) throws Exception {
-        require("1.0.0".equals(FadedDepths.VERSION), "plugin version");
-        require(FadedDepths.SUPPORTED_BUILDS.contains("42.20.4"), "supported build");
+        require("1.1.0".equals(FadedDepths.VERSION), "plugin version");
+        require(FadedDepths.SUPPORTED_BUILDS.contains("42.20.4"), "supported build 42.20.4");
+        require(FadedDepths.SUPPORTED_BUILDS.contains("42.21.0"), "supported build 42.21.0");
         require(FadedDepths.PLUGIN_ID.equals("faded.fadeddepths"), "plugin id");
 
         Class<?> core = Class.forName("zombie.core.Core");
@@ -59,6 +60,7 @@ public final class PzTargetAudit {
         exact(square, "addUndergroundBlock", String.class);
         exact(square, "AddTileObject", Class.forName("zombie.iso.IsoObject"));
         exact(square, "RecalcAllWithNeighbours", boolean.class);
+        exact(square, "setHaveElectricity", boolean.class);
 
         Class<?> object = Class.forName("zombie.iso.IsoObject");
         exact(object, "getNew", Class.forName("zombie.iso.IsoGridSquare"),
@@ -70,6 +72,13 @@ public final class PzTargetAudit {
         exact(cell, "ConnectNewSquare", Class.forName("zombie.iso.IsoGridSquare"), boolean.class);
         exact(cell, "getGridSquare", int.class, int.class, int.class);
         exact(cell, "getChunkMap", int.class);
+        exact(cell, "createNewGridSquare", int.class, int.class, int.class, boolean.class);
+        Class<?> chunkMap = Class.forName("zombie.iso.IsoChunkMap");
+        exact(chunkMap, "ProcessChunkPos", Class.forName("zombie.characters.IsoGameCharacter"));
+        exact(chunkMap, "LoadChunkForLater", int.class, int.class, int.class, int.class);
+        exact(chunkMap, "setChunkDirect", Class.forName("zombie.iso.IsoChunk"), boolean.class);
+        exact(chunkMap, "setInitialPos", int.class, int.class);
+        exact(Class.forName("zombie.network.ServerMap", false, PzTargetAudit.class.getClassLoader()), "importantAreaIn", int.class, int.class);
 
         Class<?> meta = Class.forName("zombie.iso.IsoMetaGrid");
         exact(meta, "getCellOrCreate", int.class, int.class);
@@ -98,7 +107,41 @@ public final class PzTargetAudit {
         exact(moving, "setZ", float.class);
         exact(moving, "setLastX", float.class);
 
-        System.out.println("FADED_DEPTHS_PZ_TARGET_AUDIT_OK pz=42.20.4 plugin="
+        Class<?> character = Class.forName("zombie.characters.IsoGameCharacter");
+        exact(character, "die");
+        exact(character, "Kill", character);
+        exact(character, "setHealth", float.class);
+        exact(character, "isDead");
+        exact(character, "getBodyDamage");
+        exact(character, "isProtectedFromToxic", boolean.class);
+        exact(character, "getPrimaryHandItem");
+        Class<?> stats = Class.forName("zombie.characters.Stats");
+        Class<?> stat = Class.forName("zombie.characters.CharacterStat");
+        exact(stats, "get", stat);
+        exact(stats, "set", stat, float.class);
+        publicStaticField(stat, "FATIGUE");
+        publicStaticField(stat, "POISON");
+        exact(Class.forName("zombie.ZomboidFileSystem"), "getCurrentSaveDir");
+
+        Class<?> player = Class.forName("zombie.characters.IsoPlayer");
+        exact(player, "getUsername");
+        exact(player, "getPlayers");
+        exact(player, "getInstance");
+
+        exact(server, "getPlayerByUserName", String.class);
+        exact(server, "sendAddItemToContainer", Class.forName("zombie.inventory.ItemContainer"),
+                Class.forName("zombie.inventory.InventoryItem"));
+
+        Class.forName("zombie.inventory.InventoryItemFactory").getMethod("CreateItem", String.class);
+        Class.forName("zombie.inventory.ItemContainer").getMethod("AddItem",
+                Class.forName("zombie.inventory.InventoryItem"));
+        exact(square, "AddWorldInventoryItem", String.class, float.class, float.class, float.class);
+
+        Class.forName("zombie.characters.animals.IsoAnimal");
+        Class.forName("zombie.characters.animals.AnimalDefinitions").getMethod("getDef", String.class);
+        Class.forName("zombie.characters.BodyDamage.BodyDamage").getMethod("setOverallBodyHealth", float.class);
+
+        System.out.println("FADED_DEPTHS_PZ_TARGET_AUDIT_OK pz=42.21.0 plugin="
                 + FadedDepths.VERSION + " pluginId=" + FadedDepths.PLUGIN_ID);
     }
 

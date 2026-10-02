@@ -15,7 +15,7 @@ public final class LouisvilleStationService {
         if (!runtime.sandbox.stationEnabled || !runtime.registry.stationEnabled) {
             throw new IllegalStateException("Louisville station is disabled");
         }
-        FloorRecord existing = runtime.registry.stationFloor();
+        FloorRecord existing = runtime.registry.floor("station");
         if (existing != null) {
             return existing;
         }

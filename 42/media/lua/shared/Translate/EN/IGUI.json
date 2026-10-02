@@ -3,5 +3,8 @@
     "IGUI_FadedDepths_Floor": "Floor %1",
     "IGUI_FadedDepths_Station": "Louisville Underground Station",
     "IGUI_FadedDepths_Checkpoint": "Checkpoint",
-    "IGUI_FadedDepths_Entrance": "Depths Entrance"
+    "IGUI_FadedDepths_Entrance": "Depths Entrance",
+    "IGUI_FadedDepths_HiddenExit": "Hidden Exit",
+    "IGUI_FadedDepths_Danger": "Danger Floor",
+    "IGUI_FadedDepths_Sanctuary": "Sanctuary Floor"
 }

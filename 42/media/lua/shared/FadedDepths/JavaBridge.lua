@@ -7,6 +7,7 @@ local EXPECTED_PLUGIN_ID = "faded.fadeddepths"
 local EXPECTED_API_VERSION = 1
 local EXPECTED_BUILDS = {
     ["42.20.4"] = true,
+    ["42.21.0"] = true,
 }
 
 Java._state = Java._state or {
@@ -33,6 +34,11 @@ local REQUIRED = {
     "_javaOverlay",
     "_javaDigest",
     "_javaDiagnostics",
+    "_javaNearbyEntrance",
+    "_javaOnPlayerDeath",
+    "_javaBeginExpedition",
+    "_javaFloorInfo",
+    "_javaSurvey", "_javaStartNode", "_javaCompleteNode", "_javaEnvironmentMinute",
 }
 
 function Java._javaBind(loaderVersion, pluginId, pluginVersion, apiVersion, gameBuild, capabilities)

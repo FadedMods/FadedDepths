@@ -36,10 +36,15 @@ public final class DepthsRegistry {
     public int recoveryZ;
     public int nextInstanceIndex;
     public String failClosedReason = "";
+    public int maxDepth = FadedDepths.DEFAULT_MAX_DEPTH;
+    public int expeditionCounter = 1;
     public final Map<String, FloorRecord> floors = new LinkedHashMap<>();
     public final Map<String, PartyRecord> parties = new LinkedHashMap<>();
     public final Map<String, String> playerCheckpoints = new LinkedHashMap<>();
+    public final Map<String, PlayerProgress> progress = new LinkedHashMap<>();
     public final List<MigrationEntry> migrations = new ArrayList<>();
+    /** Schema 3 extension: player -> saved floor/room keys. Never resets on a new descent. */
+    public final Map<String, java.util.Set<String>> exploredRooms = new LinkedHashMap<>();
 
     public FloorRecord floor(String id) {
         return floors.get(id);
@@ -84,6 +89,49 @@ public final class DepthsRegistry {
             }
         }
         return count;
+    }
+
+    public PlayerProgress progressFor(String username) {
+        String key = username == null || username.isBlank() ? "player" : username;
+        return progress.computeIfAbsent(key, id -> {
+            PlayerProgress created = new PlayerProgress();
+            created.username = id;
+            created.runId = Math.max(1, expeditionCounter);
+            return created;
+        });
+    }
+
+    public FloorRecord floorAtWorld(int tileX, int tileY) {
+        for (FloorRecord record : floors.values()) {
+            if (!record.geometryFrozen() && record.plan == null) {
+                continue;
+            }
+            int x0 = record.originX;
+            int y0 = record.originY;
+            int x1 = record.originX + Math.max(1, record.width) - 1;
+            int y1 = record.originY + Math.max(1, record.height) - 1;
+            if (tileX >= x0 && tileX <= x1 && tileY >= y0 && tileY <= y1) {
+                return record;
+            }
+        }
+        return null;
+    }
+
+    public FloorRecord dungeonStart() {
+        FloorRecord station = stationFloor();
+        if (station != null && station.plan != null) {
+            return station;
+        }
+        FloorRecord first = floor("dungeon-1");
+        if (first != null && first.plan != null) {
+            return first;
+        }
+        for (FloorRecord record : floors.values()) {
+            if (record.kind == FloorKind.DUNGEON && record.depth == 1 && record.plan != null) {
+                return record;
+            }
+        }
+        return station;
     }
 
     public FloorRecord floorAtChunk(int chunkX, int chunkY) {
@@ -142,6 +190,20 @@ public final class DepthsRegistry {
             for (MigrationEntry entry : migrations) {
                 entry.write(out);
             }
+            out.writeInt(maxDepth);
+            out.writeInt(expeditionCounter);
+            out.writeInt(progress.size());
+            for (PlayerProgress entry : progress.values()) {
+                entry.write(out);
+            }
+            if (schemaVersion >= 3) {
+                out.writeInt(exploredRooms.size());
+                for (var entry : exploredRooms.entrySet()) {
+                    RoomNode.writeUtf(out, entry.getKey());
+                    out.writeInt(entry.getValue().size());
+                    for (String key : entry.getValue()) RoomNode.writeUtf(out, key);
+                }
+            }
             out.flush();
             return buffer.toByteArray();
         } catch (IOException failure) {
@@ -157,6 +219,7 @@ public final class DepthsRegistry {
                 throw new IOException("not a faded_depths.bin file");
             }
             int schema = in.readInt();
+            if (schema < 1 || schema > FadedDepths.SCHEMA_VERSION) throw new IOException("unsupported registry schema " + schema);
             DepthsRegistry registry = new DepthsRegistry();
             registry.schemaVersion = schema;
             registry.generatorVersion = in.readInt();
@@ -196,6 +259,25 @@ public final class DepthsRegistry {
             for (int i = 0; i < migrationCount; i++) {
                 registry.migrations.add(MigrationEntry.read(in));
             }
+            if (schema >= 2) {
+                registry.maxDepth = in.readInt();
+                registry.expeditionCounter = in.readInt();
+                int progressCount = in.readInt();
+                for (int i = 0; i < progressCount; i++) {
+                    PlayerProgress entry = PlayerProgress.read(in);
+                    registry.progress.put(entry.username, entry);
+                }
+            }
+            if (schema >= 3) {
+                int players = boundedCount(in.readInt());
+                for (int i = 0; i < players; i++) {
+                    String username = RoomNode.readUtf(in);
+                    int rooms = boundedCount(in.readInt());
+                    var keys = new java.util.LinkedHashSet<String>();
+                    for (int j = 0; j < rooms; j++) keys.add(RoomNode.readUtf(in));
+                    registry.exploredRooms.put(username, keys);
+                }
+            }
             if (schema < FadedDepths.SCHEMA_VERSION) {
                 registry.migrateForward(schema);
             }
@@ -209,8 +291,19 @@ public final class DepthsRegistry {
     }
 
     public void migrateForward(int fromSchema) {
+        if (maxDepth < 8) {
+            maxDepth = FadedDepths.DEFAULT_MAX_DEPTH;
+        }
+        if (expeditionCounter < 1) {
+            expeditionCounter = 1;
+        }
         migrations.add(new MigrationEntry(System.currentTimeMillis(), fromSchema,
                 FadedDepths.SCHEMA_VERSION, "forward schema migration", true));
         schemaVersion = FadedDepths.SCHEMA_VERSION;
+    }
+
+    private static int boundedCount(int count) throws IOException {
+        if (count < 0 || count > 1_000_000) throw new IOException("invalid registry collection size " + count);
+        return count;
     }
 }

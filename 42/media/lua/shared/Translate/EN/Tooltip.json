@@ -1,5 +1,7 @@
 {
     "Tooltip_FadedDepths_Stairs": "A stairwell into the faded depths.",
     "Tooltip_FadedDepths_Elevator": "An elevator cage that no longer answers the city.",
-    "Tooltip_FadedDepths_Manhole": "A service access into Louisville's underground."
+    "Tooltip_FadedDepths_Manhole": "A service access into Louisville's underground.",
+    "Tooltip_FadedDepths_HiddenExit": "A risky crawl that could surface anywhere in Knox Country.",
+    "Tooltip_FadedDepths_Danger": "This floor does not forgive death."
 }

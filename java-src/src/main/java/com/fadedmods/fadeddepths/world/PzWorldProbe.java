@@ -132,18 +132,14 @@ public final class PzWorldProbe implements WorldProbe {
             return false;
         }
         IsoMetaGrid meta = world.getMetaGrid();
-        if (meta.hasCell(cellX, cellY)) {
-            return true;
-        }
+        if (cellX < meta.getMinX() || cellY < meta.getMinY()
+                || cellX > meta.getMaxX() || cellY > meta.getMaxY()) return true;
         try {
             Object presence = meta.hasCellData(cellX, cellY);
-            if (presence != null && !"NONE".equalsIgnoreCase(String.valueOf(presence))) {
-                return true;
-            }
+            return MapOccupancy.presenceOwnsCell(String.valueOf(presence));
         } catch (RuntimeException ignored) {
-            // older presence enum names still fall back to hasCell
+            return true; // Unknown native occupancy is unsafe for a new allocation.
         }
-        return false;
     }
 
     @Override

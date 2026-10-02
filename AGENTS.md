@@ -44,7 +44,7 @@ Java 25. From `java-src/`:
 .\gradlew.bat build installPlugin
 ```
 
-That runs `depthsSelfTest`, `pzTargetAudit`, and `verifyNoBundledGameClasses`, then copies `FadedDepths-1.0.0.jar` into `42/java/`.
+That runs `depthsSelfTest`, `undergroundSelfTest`, `pzTargetAudit`, and `verifyNoBundledGameClasses`, then copies `FadedDepths-1.1.0.jar` into `42/java/`.
 
 ## First live debug
 

@@ -5,12 +5,12 @@ plugins {
 }
 
 group = "com.fadedmods.fadeddepths"
-version = "1.0.0"
+version = "1.1.0"
 
 val loaderApiJar = providers.environmentVariable("FJL_API_JAR")
-    .orElse("C:/Users/Luis/OneDrive/Desktop/Faded's Java Loader/loader-api/build/libs/loader-api-0.3.4.jar")
+    .orElse("C:/Users/Luis/OneDrive/Desktop/Faded's Java Loader/loader-api/build/libs/loader-api-0.5.3.jar")
 val loaderAgentJar = providers.environmentVariable("FJL_AGENT_JAR")
-    .orElse("C:/Users/Luis/OneDrive/Desktop/Faded's Java Loader/release/FadedJavaLoader-Agent-0.3.4.jar")
+    .orElse("C:/Users/Luis/OneDrive/Desktop/Faded's Java Loader/release/FadedJavaLoader-Agent-0.5.3.jar")
 val pzGameJar = providers.environmentVariable("PZ_GAME_JAR")
     .orElse("E:/SteamLibrary/steamapps/common/ProjectZomboid/projectzomboid.jar")
 
@@ -44,7 +44,7 @@ tasks.test {
 }
 
 tasks.jar {
-    archiveFileName.set("FadedDepths-1.0.0.jar")
+    archiveFileName.set("FadedDepths-${project.version}.jar")
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
@@ -58,6 +58,12 @@ tasks.register<JavaExec>("pzTargetAudit") {
     dependsOn(tasks.testClasses)
     classpath = sourceSets.test.get().runtimeClasspath
     mainClass.set("com.fadedmods.fadeddepths.PzTargetAudit")
+}
+
+tasks.register<JavaExec>("undergroundSelfTest") {
+    dependsOn(tasks.testClasses)
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("com.fadedmods.fadeddepths.UndergroundSelfTest")
 }
 
 tasks.register("verifyNoBundledGameClasses") {
@@ -74,12 +80,15 @@ tasks.register("verifyNoBundledGameClasses") {
                 .filter { name -> name.endsWith(".class") && protectedPrefixes.any(name::startsWith) }
                 .toList()
             check(bad.isEmpty()) { "Bundled protected runtime classes: $bad" }
+            check(zip.getEntry("fadeddepths/underground-entrances.csv") != null) {
+                "Packaged underground entrance catalog missing (resource paths are case-sensitive)"
+            }
         }
     }
 }
 
 tasks.register<Copy>("installPlugin") {
-    dependsOn(tasks.jar, "depthsSelfTest", "pzTargetAudit", "verifyNoBundledGameClasses")
+    dependsOn(tasks.jar, "depthsSelfTest", "undergroundSelfTest", "pzTargetAudit", "verifyNoBundledGameClasses")
     doFirst {
         delete(fileTree(layout.projectDirectory.dir("../42/java")) {
             include("FadedDepths-*.jar")
@@ -90,5 +99,5 @@ tasks.register<Copy>("installPlugin") {
 }
 
 tasks.named("build") {
-    dependsOn("depthsSelfTest", "pzTargetAudit", "verifyNoBundledGameClasses")
+    dependsOn("depthsSelfTest", "undergroundSelfTest", "pzTargetAudit", "verifyNoBundledGameClasses")
 }

@@ -40,5 +40,19 @@
     "Sandbox_FadedDepths_EntranceX": "Surface entrance X",
     "Sandbox_FadedDepths_EntranceX_tooltip": "SAFE_INSTANCE attaches to this existing Louisville square without rewriting the building. Default is the vanilla Louisville Train Station annotation.",
     "Sandbox_FadedDepths_EntranceY": "Surface entrance Y",
-    "Sandbox_FadedDepths_EntranceZ": "Surface entrance Z"
+    "Sandbox_FadedDepths_EntranceZ": "Surface entrance Z",
+    "Sandbox_FadedDepths_MaxDepth": "Maximum dungeon depth",
+    "Sandbox_FadedDepths_MaxDepth_tooltip": "Logical floors generated on demand. Committed floors are never reshuffled. Default 64.",
+    "Sandbox_FadedDepths_HiddenEntrances": "Hidden map-wide entrances",
+    "Sandbox_FadedDepths_HiddenEntrances_tooltip": "Manholes, cellars, caves, and hatches across Knox Country. Never rewrites city chunks.",
+    "Sandbox_FadedDepths_DungeonDeathSave": "Return to start on dungeon death",
+    "Sandbox_FadedDepths_DungeonDeathSave_tooltip": "Dying on a normal floor teleports you to the dungeon start. Danger floors remain lethal.",
+    "Sandbox_FadedDepths_EcologyEnabled": "Floor plants and animals",
+    "Sandbox_FadedDepths_EcologyEnabled_tooltip": "Sparse vegetation objects and a tiny animal budget. Missing sprites are skipped.",
+    "Sandbox_FadedDepths_AnimalBudget": "Animal budget per floor",
+    "Sandbox_FadedDepths_AnimalBudget_tooltip": "Hard cap. B42 animals are expensive; keep this low on dedicated servers.",
+    "Sandbox_FadedDepths_RepeatableExpeditions": "Repeatable descents",
+    "Sandbox_FadedDepths_RepeatableExpeditions_tooltip": "A new descent refreshes encounters and rewards without regenerating committed geometry.",
+    "Sandbox_FadedDepths_UndergroundHazards": "Underground air hazards",
+    "Sandbox_FadedDepths_UndergroundHazards_tooltip": "Stale air causes mild fatigue; foul air causes capped poison buildup. Vanilla masks and filters protect against foul air. Restore power and ventilation to improve air. Existing generator 1/2 floors keep their original behavior."
 }
