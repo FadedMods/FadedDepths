@@ -260,7 +260,7 @@ public final class NativeCommitter {
     }
 
     private static IsoObject lastObject(IsoGridSquare square) {
-        var objects = square.getObjects();
+        var objects = SquareObjects.of(square);
         if (objects == null || objects.isEmpty()) {
             return null;
         }

@@ -10,14 +10,14 @@ public final class FadedDepths {
     public static final String MOD_ID = "FadedDepths";
     public static final String DISPLAY_NAME = "Faded Depths";
     public static final String PLUGIN_ID = "faded.fadeddepths";
-    public static final String VERSION = "1.1.0";
+    public static final String VERSION = "1.1.1";
     public static final int API_VERSION = 1;
     public static final int GENERATOR_VERSION = 3;
     public static final int SCHEMA_VERSION = 3;
     public static final String CAPABILITIES =
             "plan,validate,registry,commit,transition,station,migrate,admin,"
                     + "entrances,rewards,ecology,deathsave,expedition,survey,utilities,mining,air";
-    public static final List<String> SUPPORTED_BUILDS = List.of("42.20.4", "42.21.0");
+    public static final List<String> SUPPORTED_BUILDS = List.of("42.20.4", "42.21.0", "42.22.0");
 
     public static final String REGISTRY_FILE = "faded_depths.bin";
     public static final int MAGIC = 0x46444550; // FDEP

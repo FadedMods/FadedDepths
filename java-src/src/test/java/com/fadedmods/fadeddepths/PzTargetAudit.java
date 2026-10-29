@@ -7,9 +7,10 @@ import java.lang.reflect.Modifier;
 /** Read-only 42.20.4 surface audit for every PZ API Faded Depths compiles against. */
 public final class PzTargetAudit {
     public static void main(String[] args) throws Exception {
-        require("1.1.0".equals(FadedDepths.VERSION), "plugin version");
+        require("1.1.1".equals(FadedDepths.VERSION), "plugin version");
         require(FadedDepths.SUPPORTED_BUILDS.contains("42.20.4"), "supported build 42.20.4");
         require(FadedDepths.SUPPORTED_BUILDS.contains("42.21.0"), "supported build 42.21.0");
+        require(FadedDepths.SUPPORTED_BUILDS.contains("42.22.0"), "supported build 42.22.0");
         require(FadedDepths.PLUGIN_ID.equals("faded.fadeddepths"), "plugin id");
 
         Class<?> core = Class.forName("zombie.core.Core");
@@ -141,7 +142,7 @@ public final class PzTargetAudit {
         Class.forName("zombie.characters.animals.AnimalDefinitions").getMethod("getDef", String.class);
         Class.forName("zombie.characters.BodyDamage.BodyDamage").getMethod("setOverallBodyHealth", float.class);
 
-        System.out.println("FADED_DEPTHS_PZ_TARGET_AUDIT_OK pz=42.21.0 plugin="
+        System.out.println("FADED_DEPTHS_PZ_TARGET_AUDIT_OK pz=42.22.0 plugin="
                 + FadedDepths.VERSION + " pluginId=" + FadedDepths.PLUGIN_ID);
     }
 

@@ -103,7 +103,7 @@ public final class PzWorldProbe implements WorldProbe {
                 if (room != null && room.def != null && room.def.isUserDefined()) {
                     continue;
                 }
-                var objects = square.getObjects();
+                var objects = SquareObjects.of(square);
                 if (objects != null && objects.size() > 4) {
                     return true;
                 }

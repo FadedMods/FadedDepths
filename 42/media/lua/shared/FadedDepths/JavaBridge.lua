@@ -8,6 +8,7 @@ local EXPECTED_API_VERSION = 1
 local EXPECTED_BUILDS = {
     ["42.20.4"] = true,
     ["42.21.0"] = true,
+    ["42.22.0"] = true,
 }
 
 Java._state = Java._state or {

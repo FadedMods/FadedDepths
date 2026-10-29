@@ -1,9 +1,9 @@
 name=Faded Depths
 id=FadedDepths
-description=WIP Java-first underground expansion for Build 42.20.4 / 42.21.0: town sewers, caverns, restored utilities, finite mining, air quality and a custom ClearViewUI-style survey. Server-authoritative SAFE_INSTANCE placement. Requires Faded Java Loader Bridge. Mods= only; never add FadedDepths to Map=.
+description=WIP Java-first underground expansion for Build 42.20.4 / 42.21.0 / 42.22.0: town sewers, caverns, restored utilities, finite mining, air quality and a custom ClearViewUI-style survey. Server-authoritative SAFE_INSTANCE placement. Requires Faded Java Loader Bridge. Mods= only; never add FadedDepths to Map=.
 require=FadedJavaLoaderBridge
 versionMin=42.20.4
-modversion=1.1.0
+modversion=1.1.1
 author=Faded
 poster=poster.png
 icon=icon.png
