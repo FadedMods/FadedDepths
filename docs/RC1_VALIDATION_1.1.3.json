@@ -1,0 +1,283 @@
+{
+  "version": "1.1.3",
+  "pluginSha256": "2f0f57a9e4314cd89f074f45df2b03f590cd285cb27f187c128241f8bb9fc1cf",
+  "nativeWindowsDedicated": [
+    {
+      "build": "42.22.2 3d39148846",
+      "platform": "Windows",
+      "gameJarSha256": "3c4a7c5f149d784758c6fb5f8fa85f3a21d572e38bc081400e89035f8120d287",
+      "phases": [
+        "baseline-started",
+        "mid-save-restart-required",
+        "engine-commit-passed",
+        "engine-commit-passed"
+      ],
+      "floorChecks": [
+        {
+          "phase": 2,
+          "floorChecks": [
+            "floor=station room=true objects=3 x=51221 y=51216",
+            "floor=district-west-point/dungeon-1 room=true objects=3 x=51730 y=51216",
+            "floor=district-west-point/dungeon-1 room=true objects=3 x=51730 y=51216",
+            "floor=cavern-fallas-lake/dungeon-4 room=true objects=3 x=52754 y=51216"
+          ]
+        },
+        {
+          "phase": 3,
+          "floorChecks": [
+            "floor=station room=true objects=3 x=51221 y=51216",
+            "floor=district-west-point/dungeon-1 room=true objects=3 x=51730 y=51216",
+            "floor=district-west-point/dungeon-1 room=true objects=3 x=51730 y=51216",
+            "floor=cavern-fallas-lake/dungeon-4 room=true objects=3 x=52754 y=51216"
+          ]
+        }
+      ]
+    },
+    {
+      "build": "42.23.0-RC1 1abdfefce2",
+      "platform": "Windows",
+      "gameJarSha256": "08bcbefe2c0e1b6ef7993571593d8a8c389a0f9db0765f9d1e3a61df9bf49ee9",
+      "phases": [
+        "baseline-started",
+        "mid-save-restart-required",
+        "engine-commit-passed",
+        "engine-commit-passed"
+      ],
+      "floorChecks": [
+        {
+          "phase": 2,
+          "floorChecks": [
+            "floor=station room=true objects=3 x=51221 y=51216",
+            "floor=district-west-point/dungeon-1 room=true objects=3 x=51730 y=51216",
+            "floor=district-west-point/dungeon-1 room=true objects=3 x=51730 y=51216",
+            "floor=cavern-fallas-lake/dungeon-4 room=true objects=3 x=52754 y=51216"
+          ]
+        },
+        {
+          "phase": 3,
+          "floorChecks": [
+            "floor=station room=true objects=3 x=51221 y=51216",
+            "floor=district-west-point/dungeon-1 room=true objects=3 x=51730 y=51216",
+            "floor=district-west-point/dungeon-1 room=true objects=3 x=51730 y=51216",
+            "floor=cavern-fallas-lake/dungeon-4 room=true objects=3 x=52754 y=51216"
+          ]
+        }
+      ]
+    }
+  ],
+  "headless": [
+    {
+      "platform": "Windows",
+      "cases": [
+        {
+          "case": "422-stack",
+          "build": "42.22.2",
+          "side": "CLIENT",
+          "pzo": true,
+          "fpe": true,
+          "feature": "DEPTHS_LUA_BRIDGE_PASS",
+          "pass": true
+        },
+        {
+          "case": "422-optimized-server",
+          "build": "42.22.2",
+          "side": "SERVER",
+          "pzo": true,
+          "fpe": false,
+          "feature": "DEPTHS_LUA_BRIDGE_PASS",
+          "pass": true
+        },
+        {
+          "case": "rc1-stack",
+          "build": "42.23.0-RC1",
+          "side": "CLIENT",
+          "pzo": true,
+          "fpe": true,
+          "feature": "DEPTHS_LUA_BRIDGE_PASS",
+          "pass": true
+        },
+        {
+          "case": "rc1-optimized-server",
+          "build": "42.23.0-RC1",
+          "side": "SERVER",
+          "pzo": true,
+          "fpe": false,
+          "feature": "DEPTHS_LUA_BRIDGE_PASS",
+          "pass": true
+        }
+      ],
+      "ffoSha256": "9a0aa979c77360de69dc036ff673f3714fa62b1ab92705cd0c6edb26b7f58cde",
+      "echoesSha256": "02795e16a6e295a3f70638578f213f68002a08bf818e175807d6cf66747f27f3",
+      "arsenalSha256": "0b25ce082876845dedb07dcf3b43b6c128533ef45baaf8001e51a54318c3c7d8",
+      "fjlSha256": "5b2c7902f5e84bc6b6cdae74435003f3d495e4c1f0d969578bc62419472c2651",
+      "pluginSha256": "2f0f57a9e4314cd89f074f45df2b03f590cd285cb27f187c128241f8bb9fc1cf",
+      "signedGameHashes": [
+        "3c4a7c5f149d784758c6fb5f8fa85f3a21d572e38bc081400e89035f8120d287",
+        "08bcbefe2c0e1b6ef7993571593d8a8c389a0f9db0765f9d1e3a61df9bf49ee9"
+      ],
+      "pass": true
+    },
+    {
+      "platform": "Linux (WSL)",
+      "cases": [
+        {
+          "case": "422-client",
+          "build": "42.22.2",
+          "side": "CLIENT",
+          "pzo": false,
+          "fpe": true,
+          "feature": "DEPTHS_LUA_BRIDGE_PASS",
+          "pass": true
+        },
+        {
+          "case": "422-stack",
+          "build": "42.22.2",
+          "side": "CLIENT",
+          "pzo": true,
+          "fpe": true,
+          "feature": "DEPTHS_LUA_BRIDGE_PASS",
+          "pass": true
+        },
+        {
+          "case": "422-server",
+          "build": "42.22.2",
+          "side": "SERVER",
+          "pzo": false,
+          "fpe": false,
+          "feature": "DEPTHS_LUA_BRIDGE_PASS",
+          "pass": true
+        },
+        {
+          "case": "422-optimized-server",
+          "build": "42.22.2",
+          "side": "SERVER",
+          "pzo": true,
+          "fpe": false,
+          "feature": "DEPTHS_LUA_BRIDGE_PASS",
+          "pass": true
+        },
+        {
+          "case": "rc1-client",
+          "build": "42.23.0-RC1",
+          "side": "CLIENT",
+          "pzo": false,
+          "fpe": true,
+          "feature": "DEPTHS_LUA_BRIDGE_PASS",
+          "pass": true
+        },
+        {
+          "case": "rc1-stack",
+          "build": "42.23.0-RC1",
+          "side": "CLIENT",
+          "pzo": true,
+          "fpe": true,
+          "feature": "DEPTHS_LUA_BRIDGE_PASS",
+          "pass": true
+        },
+        {
+          "case": "rc1-server",
+          "build": "42.23.0-RC1",
+          "side": "SERVER",
+          "pzo": false,
+          "fpe": false,
+          "feature": "DEPTHS_LUA_BRIDGE_PASS",
+          "pass": true
+        },
+        {
+          "case": "rc1-optimized-server",
+          "build": "42.23.0-RC1",
+          "side": "SERVER",
+          "pzo": true,
+          "fpe": false,
+          "feature": "DEPTHS_LUA_BRIDGE_PASS",
+          "pass": true
+        }
+      ],
+      "ffoSha256": "9a0aa979c77360de69dc036ff673f3714fa62b1ab92705cd0c6edb26b7f58cde",
+      "echoesSha256": "02795e16a6e295a3f70638578f213f68002a08bf818e175807d6cf66747f27f3",
+      "arsenalSha256": "0b25ce082876845dedb07dcf3b43b6c128533ef45baaf8001e51a54318c3c7d8",
+      "fjlSha256": "5b2c7902f5e84bc6b6cdae74435003f3d495e4c1f0d969578bc62419472c2651",
+      "pluginSha256": "2f0f57a9e4314cd89f074f45df2b03f590cd285cb27f187c128241f8bb9fc1cf",
+      "signedGameHashes": [
+        "3c4a7c5f149d784758c6fb5f8fa85f3a21d572e38bc081400e89035f8120d287",
+        "08bcbefe2c0e1b6ef7993571593d8a8c389a0f9db0765f9d1e3a61df9bf49ee9"
+      ],
+      "pass": true
+    },
+    {
+      "platform": "Windows",
+      "cases": [
+        {
+          "build": "42.22.2",
+          "test": "DepthsSelfTest",
+          "pass": true
+        },
+        {
+          "build": "42.22.2",
+          "test": "UndergroundSelfTest",
+          "pass": true
+        },
+        {
+          "build": "42.22.2",
+          "test": "PzTargetAudit",
+          "pass": true
+        },
+        {
+          "build": "42.23.0-RC1",
+          "test": "DepthsSelfTest",
+          "pass": true
+        },
+        {
+          "build": "42.23.0-RC1",
+          "test": "UndergroundSelfTest",
+          "pass": true
+        },
+        {
+          "build": "42.23.0-RC1",
+          "test": "PzTargetAudit",
+          "pass": true
+        }
+      ],
+      "pluginSha256": "2f0f57a9e4314cd89f074f45df2b03f590cd285cb27f187c128241f8bb9fc1cf",
+      "pass": true
+    },
+    {
+      "platform": "Linux (WSL)",
+      "cases": [
+        {
+          "build": "42.22.2",
+          "test": "DepthsSelfTest",
+          "pass": true
+        },
+        {
+          "build": "42.22.2",
+          "test": "UndergroundSelfTest",
+          "pass": true
+        },
+        {
+          "build": "42.22.2",
+          "test": "PzTargetAudit",
+          "pass": true
+        },
+        {
+          "build": "42.23.0-RC1",
+          "test": "DepthsSelfTest",
+          "pass": true
+        },
+        {
+          "build": "42.23.0-RC1",
+          "test": "UndergroundSelfTest",
+          "pass": true
+        },
+        {
+          "build": "42.23.0-RC1",
+          "test": "PzTargetAudit",
+          "pass": true
+        }
+      ],
+      "pluginSha256": "2f0f57a9e4314cd89f074f45df2b03f590cd285cb27f187c128241f8bb9fc1cf",
+      "pass": true
+    }
+  ],
+  "zipSha256": "a7e15ff1058558f3d5fa68c2cd34451942a80ad24f757a07e391667675dba995"
+}
