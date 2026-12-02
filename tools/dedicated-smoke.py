@@ -9,6 +9,7 @@ import subprocess
 import time
 import uuid
 import argparse
+import hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
 PZ = Path(r"E:\SteamLibrary\steamapps\common\ProjectZomboid")
@@ -62,19 +63,40 @@ end)
 
 def main():
     parser=argparse.ArgumentParser()
+    parser.add_argument("--game-dir", type=Path, default=PZ)
+    parser.add_argument("--java", type=Path, help="Use this Java runtime for the isolated boots")
+    parser.add_argument("--agent", type=Path, help="Use this FJL agent for the isolated boots")
+    parser.add_argument("--bridge-dir", type=Path, default=Path.home()/"Zomboid/mods/FadedJavaLoaderBridge")
+    parser.add_argument("--game-version", help="Version and revision for the isolated user cache")
+    parser.add_argument("--port", type=int, default=17861, help="First loopback test port")
     parser.add_argument("--resume-own-run", type=Path)
     parser.add_argument("--resume-replay", action="store_true", help="Reuse proven boots 0-2; rerun the saved native replay")
     parser.add_argument("--resume-commit", action="store_true", help="Reuse proven baseline and mid-save boots; rerun only native commit")
     options=parser.parse_args()
-    run=options.resume_own_run.resolve() if options.resume_own_run else ROOT/"runtime"/("dedicated-smoke-"+time.strftime("%Y%m%d-%H%M%S"))
+    game=options.game_dir.resolve(strict=True)
+    game_jar=game/"projectzomboid.jar"
+    with game_jar.open("rb") as game_file:
+        game_hash=hashlib.file_digest(game_file,"sha256").hexdigest()
+    if not 1024 <= options.port <= 65532:
+        parser.error("--port must be between 1024 and 65532")
+    java=(options.java or (game/"jre64/bin/java.exe" if os.name=="nt" else Path(shutil.which("java") or "java"))).resolve(strict=True)
+    agent=(options.agent or game/"FadedJavaLoader/FadedJavaLoader-Agent.jar").resolve(strict=True)
+    build_line=options.game_version or (Path.home()/"Zomboid/version.txt").read_text(encoding="utf-8").strip()
+    run=options.resume_own_run.resolve() if options.resume_own_run else ROOT/"runtime"/(
+        "dedicated-smoke-"+time.strftime("%Y%m%d-%H%M%S")+"-"+uuid.uuid4().hex[:8])
     if not run.resolve().is_relative_to((ROOT/"runtime").resolve()) or not run.name.startswith("dedicated-smoke-"):
         raise ValueError("Test cache must remain inside this repository's owned runtime directory")
     cache=run/"cache"; mods=cache/"mods"; server=cache/"Server"
     server.mkdir(parents=True,exist_ok=True); mods.mkdir(exist_ok=True)
     for name in ("42","common"): shutil.copytree(ROOT/name,mods/"FadedDepths"/name,dirs_exist_ok=True)
     shutil.copyfile(ROOT/"mod.info",mods/"FadedDepths/mod.info")
-    shutil.copytree(Path(os.environ["USERPROFILE"])/"Zomboid/mods/FadedJavaLoaderBridge",mods/"FadedJavaLoaderBridge",dirs_exist_ok=True)
-    shutil.copyfile(Path(os.environ["USERPROFILE"])/"Zomboid/version.txt",cache/"version.txt")
+    shutil.copytree(options.bridge_dir,mods/"FadedJavaLoaderBridge",dirs_exist_ok=True)
+    (cache/"version.txt").write_text(build_line+"\n",encoding="utf-8")
+    metadata=(mods/"FadedDepths/42/mod.info").read_text(encoding="utf-8").splitlines()
+    version,=[line.removeprefix("modversion=") for line in metadata if line.startswith("modversion=")]
+    jar=mods/"FadedDepths/42/java"/f"FadedDepths-{version}.jar"
+    with jar.open("rb") as plugin_file:
+        plugin_hash=hashlib.file_digest(plugin_file,"sha256").hexdigest()
     probe=mods/"FadedDepthsSmokeProbe/42/media/lua/server"; probe.mkdir(parents=True,exist_ok=True)
     (mods/"FadedDepthsSmokeProbe/42/mod.info").write_text("name=Faded Depths isolated smoke\nid=FadedDepthsSmokeProbe\nrequire=FadedDepths\n",encoding="utf-8")
     import csv
@@ -87,11 +109,15 @@ def main():
     for layer in ("42", "common"):
         for folder in ("AnimSets", "actiongroups"):
             (mods/"FadedDepthsSmokeProbe"/layer/"media"/folder).mkdir(parents=True,exist_ok=True)
-    result={"run":str(run),"gameBuild":"Installed ProjectZomboid JAR (see live FJL log)","boots":[],
+    result={"run":str(run),"gameBuild":build_line,"gameJarSha256":game_hash,"boots":[],
             "humanTests":"Not run: player descent, lighting/pathfinding, death-save and two-client multiplayer."}
     admin=uuid.uuid4().hex
     if options.resume_own_run:
         previous=json.loads((run/"result.json").read_text())
+        if previous.get("gameJarSha256",game_hash)!=game_hash:
+            raise ValueError("The saved smoke run used a different game JAR")
+        if any(boot.get("pluginSha256")!=plugin_hash for boot in previous["boots"]):
+            raise ValueError("The saved smoke run used a different Faded Depths JAR")
         if not previous["boots"] or previous["boots"][0]["outcome"]!="baseline-started":
             raise ValueError("Cannot resume without a proven baseline boot")
         result["boots"].append(previous["boots"][0])
@@ -110,17 +136,22 @@ def main():
                 or (options.resume_replay and phase==2)): continue
         (server/"fadeddepths-smoke.ini").write_text(
             "Mods="+enabled+"\nMap=Muldraugh, KY\nWorkshopItems=\nPublic=false\nOpen=false\nPauseEmpty=false\n"
-            "DefaultPort=17861\nUDPPort=17862\nRCONPort=27817\nRCONPassword="+uuid.uuid4().hex+"\nMaxPlayers=4\n",encoding="utf-8")
+            f"DefaultPort={options.port}\nUDPPort={options.port+1}\nRCONPort=0\nMaxPlayers=4\n",encoding="utf-8")
         log=run/f"boot-{phase}.log"
-        command=[str(PZ/"jre64/bin/java.exe"),"-javaagent:"+str(PZ/"FadedJavaLoader/FadedJavaLoader-Agent.jar"),
+        temp=cache/"temp"; temp.mkdir(exist_ok=True)
+        native_paths=os.pathsep.join(map(str,(game,game/"natives",game/"natives/win64",game/"natives/linux64")))
+        command=[str(java),"-javaagent:"+str(agent),
                  "--enable-native-access=ALL-UNNAMED","--add-exports=java.base/jdk.internal.misc=ALL-UNNAMED",
-                 "-Xmx3g","-Dfjl.zomboidHome="+str(cache),"-Dfjl.serverName=fadeddepths-smoke","-Djava.library.path=./natives/;./natives/win64/;./",
-                 "-cp",".;projectzomboid.jar","zombie.network.GameServer","-cachedir="+str(cache),
-                 "-servername","fadeddepths-smoke","-adminpassword",admin,"-nosteam"]
+                 "-Xmx3g","-XX:ActiveProcessorCount=2","-Duser.home="+str(cache),
+                 "-Djava.io.tmpdir="+str(temp),"-Dfjl.zomboidHome="+str(cache),
+                 "-Dfjl.gameRoot="+str(game),"-Dfjl.serverName=fadeddepths-smoke","-Djava.library.path="+native_paths,
+                 "-cp",os.pathsep.join(map(str,(game_jar,game))),"zombie.network.GameServer",
+                 "-cachedir="+str(cache),"-servername","fadeddepths-smoke",
+                 "-ip","127.0.0.1","-adminpassword",admin,"-nosteam"]
         print(f"Starting isolated dedicated boot {phase}; log={log}",flush=True)
         with log.open("wb") as out:
-            process=subprocess.Popen(command,cwd=PZ,stdin=subprocess.PIPE,stdout=out,stderr=subprocess.STDOUT,
-                                     creationflags=subprocess.CREATE_NO_WINDOW)
+            process=subprocess.Popen(command,cwd=game,stdin=subprocess.PIPE,stdout=out,stderr=subprocess.STDOUT,
+                                     creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
             deadline=time.monotonic()+240; started=None; outcome="timeout"
             try:
                 while time.monotonic()<deadline and process.poll() is None:
@@ -128,6 +159,7 @@ def main():
                     if "*** SERVER STARTED ****" in body and started is None: started=time.monotonic()
                     if "[FadedDepthsSmoke] FAIL" in body: outcome="engine-commit-failed"; break
                     if "[FadedDepths] FAIL CLOSED:" in body: outcome="mod-fail-closed"; break
+                    if phase and "[FadedDepths] Java bridge unavailable" in body: outcome="bridge-unavailable"; break
                     if phase>=2 and "ENGINE_COMMIT_OK" in body: outcome="engine-commit-passed"; break
                     if phase==0 and started and time.monotonic()-started>=24: outcome="baseline-started"; break
                     if phase==1 and started and "[FadedDepths] world init: restart-required" in body: outcome="mid-save-restart-required"; break
@@ -139,9 +171,7 @@ def main():
                     except subprocess.TimeoutExpired: process.terminate(); process.wait(timeout=10)
             finally:
                 if process.poll() is None: process.kill(); process.wait(timeout=10)
-        import hashlib
-        plugin_sha=hashlib.sha256((mods/"FadedDepths/42/java/FadedDepths-1.1.0.jar").read_bytes()).hexdigest()
-        result["boots"].append({"pluginSha256":plugin_sha,"phase":phase,"outcome":outcome,"log":str(log),"exitCode":process.returncode})
+        result["boots"].append({"pluginSha256":plugin_hash,"phase":phase,"outcome":outcome,"log":str(log),"exitCode":process.returncode})
         print(f"Boot {phase}: {outcome}",flush=True)
         if outcome not in ("baseline-started","mid-save-restart-required","engine-commit-passed"): break
     result["passed"]=len(result["boots"])==4 and result["boots"][-1]["outcome"]=="engine-commit-passed"

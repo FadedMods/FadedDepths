@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.3 - 2026-12-02 (WIP)
+
+- Support B42.23.0 RC1 in the Java plugin and Lua bridge while retaining the earlier Build 42 targets.
+- Finalize native chunks on both game builds. Builds with the legacy building callback still call it.
+- Extend the dedicated smoke runner to select the exact game and FJL artifacts, test only on loopback, and record the artifact used for saved replay.
+
 ## 1.1.0 - 2026-10-02 (WIP underground expansion)
 
 - Adapted all three authorized donors: 1,380 Sewars manholes/audio, 19 True Sewers outfalls/infrastructure/ambience, and eight HydeCo wells/air/mining concepts.

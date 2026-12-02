@@ -2,7 +2,7 @@
 FadedDepths = FadedDepths or {}
 
 FadedDepths.MOD_ID = "FadedDepths"
-FadedDepths.VERSION = "1.1.2"
+FadedDepths.VERSION = "1.1.3"
 FadedDepths.COMMAND = "FadedDepths"
 
 function FadedDepths.isAuthority()

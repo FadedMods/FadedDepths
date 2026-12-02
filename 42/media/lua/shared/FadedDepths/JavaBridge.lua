@@ -10,6 +10,7 @@ local EXPECTED_BUILDS = {
     ["42.21.0"] = true,
     ["42.22.0"] = true,
     ["42.22.2"] = true,
+    ["42.23.0"] = true,
 }
 
 Java._state = Java._state or {

@@ -4,8 +4,13 @@ import com.fadedmods.fadeddepths.persist.FloorRecord;
 import com.fadedmods.fadeddepths.plan.TileKind;
 import com.fadedmods.fadeddepths.plan.TileOp;
 
+import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodType;
+
 import zombie.characters.IsoPlayer;
 import zombie.iso.IsoCell;
+import zombie.iso.IsoChunk;
 import zombie.iso.IsoGridSquare;
 import zombie.iso.IsoObject;
 import zombie.iso.IsoWorld;
@@ -18,7 +23,34 @@ import zombie.network.GameServer;
  * Square writes are the geometry layer; RoomDef/BuildingDef are attached afterwards.
  */
 public final class NativeCommitter {
+    private static final MethodHandle UPDATE_LEGACY_BUILDINGS = resolveLegacyBuildingUpdate();
+
     private NativeCommitter() {}
+
+    private static MethodHandle resolveLegacyBuildingUpdate() {
+        try {
+            return MethodHandles.publicLookup().findVirtual(
+                    IsoChunk.class, "updateBuildings", MethodType.methodType(void.class));
+        } catch (NoSuchMethodException removed) {
+            // B42.23 removed this call after it became a no-op in B42.22.2.
+            return null;
+        } catch (IllegalAccessException invalid) {
+            throw new ExceptionInInitializerError(invalid);
+        }
+    }
+
+    private static void updateLegacyBuildings(IsoChunk chunk) {
+        if (UPDATE_LEGACY_BUILDINGS == null) {
+            return;
+        }
+        try {
+            UPDATE_LEGACY_BUILDINGS.invokeExact(chunk);
+        } catch (RuntimeException | Error failure) {
+            throw failure;
+        } catch (Throwable failure) {
+            throw new IllegalStateException("Could not finalize legacy building state", failure);
+        }
+    }
 
     public static boolean isAuthority() {
         return !GameClient.client;
@@ -105,7 +137,7 @@ public final class NativeCommitter {
             }
             chunk.recalcNeighboursNow();
             chunk.doPathfind();
-            chunk.updateBuildings();
+            updateLegacyBuildings(chunk);
             chunk.checkLightingLater_AllPlayers_AllLevels();
         }
     }

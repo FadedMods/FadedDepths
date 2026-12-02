@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "com.fadedmods.fadeddepths"
-version = "1.1.2"
+version = "1.1.3"
 
 val loaderApiJar = providers.environmentVariable("FJL_API_JAR")
     .orElse("C:/Users/Luis/OneDrive/Desktop/Faded's Java Loader/loader-api/build/libs/loader-api-0.5.3.jar")
